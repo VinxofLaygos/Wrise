@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wrise — Complete Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════════════════════════════════════════════════════
+   DESIGN TOKENS — WRISE v4
+   3 Brand Primaries: Vermillion · Void · Champagne
+   Semantic: Emerald (success) · Amber (warn) · Alert (error)
+══════════════════════════════════════════════════════════════ */
+:root {
+  /* ── BRAND PRIMARY 1: Vermillion */
+  --v500: #E84432;  /* base */
+  --v400: #FF6B58;  /* light / hover */
+  --v600: #C73320;  /* dark / pressed */
+  --v700: #9E2417;  /* deep */
+  --v100: rgba(232,68,50,0.10);
+  --v050: rgba(232,68,50,0.05);
+
+  /* ── BRAND PRIMARY 2: Void (dark base) */
+  --void:  #0D0C10;
+  --d100:  #141318;
+  --d200:  #1C1A22;
+  --d300:  #252330;
+  --d400:  #2F2C3E;
+  --d500:  #3D3A50;
+  --d600:  #524F68;
+  --d700:  #6E6B84;
+  --d800:  #9D97B8;
+  --d900:  #C8C4D8;
+
+  /* ── BRAND PRIMARY 3: Champagne (light base) */
+  --c000:  #FDFCFB;
+  --c100:  #F6F4F0;
+  --c200:  #EDEAE4;
+  --c300:  #E0DDD7;
+  --c400:  #CCC8C0;
+  --c500:  #B0ABAA;
+
+  /* ── SEMANTIC */
+  --go:    #12B981;  /* Emerald — success */
+  --go-l:  #34D399;
+  --go-p:  rgba(18,185,129,0.10);
+  --wa:    #F59E0B;  /* Amber — warning */
+  --wa-p:  rgba(245,158,11,0.10);
+  --er:    #EF4444;  /* Alert — error */
+  --er-p:  rgba(239,68,68,0.10);
+
+  /* ── TYPOGRAPHY */
+  --font-d: 'Manrope', sans-serif;
+  --font-b: 'Space Grotesk', sans-serif;
+
+  /* ── SPACING SCALE (4px base) */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+
+  /* ── RADIUS SCALE */
+  --r-xs:   4px;
+  --r-s:    8px;
+  --r-m:   14px;
+  --r-l:   20px;
+  --r-xl:  28px;
+  --r-2xl: 40px;
+  --r-pill:100px;
+
+  /* ── SHADOW */
+  --sh-s: 0 1px 3px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.2);
+  --sh-m: 0 4px 16px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.2);
+  --sh-l: 0 12px 40px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.3);
+  --sh-xl:0 24px 64px rgba(0,0,0,.6), 0 8px 20px rgba(0,0,0,.3);
+  --sh-v: 0 8px 32px rgba(232,68,50,.3);
+  --sh-go:0 6px 20px rgba(18,185,129,.25);
+
+  /* ── Z-INDEX */
+  --z-base: 0; --z-raised: 10; --z-float: 100; --z-nav: 200; --z-modal: 300; --z-toast: 400;
+
+  /* ── TRANSITION */
+  --ease:  cubic-bezier(.4,0,.2,1);
+  --ease-o:cubic-bezier(0,0,.2,1);
+  --ease-i:cubic-bezier(.4,0,1,1);
+  --dur-s: 120ms;
+  --dur-m: 200ms;
+  --dur-l: 300ms;
+  --dur-xl:500ms;
+}
+
+/* ── RESET ───────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--void);color:#fff;font-family:var(--font-b);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img,svg{display:block}
+button{font-family:inherit;cursor:pointer}
+a{text-decoration:none}
+
+/* ── SCROLLBAR ───────────────────────────────────── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--d100)}
+::-webkit-scrollbar-thumb{background:var(--d400);border-radius:3px}
+
+/* ══════════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════════ */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:var(--z-nav);
+  height:56px;display:flex;align-items:center;gap:0;
+  padding:0 44px;
+  background:rgba(13,12,16,.92);
+  backdrop-filter:blur(24px) saturate(1.6);
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.nav-word{font-family:var(--font-d);font-weight:800;font-size:17px;letter-spacing:-.5px}
+.nav-badge{font-size:9px;font-weight:800;letter-spacing:2.5px;color:var(--v500);background:var(--v100);border:1px solid rgba(232,68,50,.22);border-radius:var(--r-pill);padding:2px 9px;text-transform:uppercase}
+.nav-links{display:flex;gap:0;margin-right:0}
+.nav-links a{font-size:12px;font-weight:600;color:var(--d800);padding:0 14px;height:56px;display:flex;align-items:center;transition:color var(--dur-m) var(--ease);border-bottom:2px solid transparent}
+.nav-links a:hover{color:#fff}
+.nav-links a.active{color:var(--v400);border-bottom-color:var(--v500)}
+
+/* ══════════════════════════════════════════════════
+   LAYOUT PRIMITIVES
+══════════════════════════════════════════════════ */
+.page{max-width:1240px;margin:0 auto;padding:0 44px}
+.sect{padding:var(--sp-24) 0}
+.sect+.sect{border-top:1px solid rgba(255,255,255,.05)}
+
+.sect-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;
+  color:var(--v500);margin-bottom:var(--sp-5);
+}
+.sect-label::before{content:'';width:16px;height:1px;background:var(--v500)}
+.sect-title{
+  font-family:var(--font-d);
+  font-size:clamp(28px,3.5vw,46px);
+  font-weight:800;letter-spacing:-2px;line-height:1.05;
+  margin-bottom:var(--sp-4);
+}
+.sect-sub{font-size:15px;color:var(--d800);line-height:1.8;max-width:540px}
+
+/* Grid helpers */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.flex-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.flex-col{display:flex;flex-direction:column;gap:16px}
+.scroll-x{overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.scroll-x::-webkit-scrollbar{display:none}
+
+/* Card base */
+.card{background:var(--d200);border:1px solid rgba(255,255,255,.05);border-radius:var(--r-xl)}
+.card-p{padding:var(--sp-8)}
+.card-sm{background:var(--d200);border:1px solid rgba(255,255,255,.05);border-radius:var(--r-l);padding:var(--sp-6)}
+
+/* ══════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════ */
+.hero{
+  min-height:100vh;padding-top:56px;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 70% 10%,rgba(232,68,50,.07),transparent 60%),
+    radial-gradient(ellipse 40% 50% at 15% 85%,rgba(232,68,50,.04),transparent 55%);
+}
+.hero-grain{
+  position:absolute;inset:0;pointer-events:none;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:256px;
+}
+.hero-inner{
+  position:relative;z-index:1;width:100%;
+  max-width:1240px;margin:0 auto;padding:120px 44px;
+  display:grid;grid-template-columns:1fr 440px;gap:80px;align-items:center;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:600;color:var(--d800);
+  border:1px solid rgba(255,255,255,.07);background:var(--d200);
+  border-radius:var(--r-pill);padding:5px 16px;margin-bottom:28px;
+}
+.hero-tag b{color:var(--v400)}
+.hero-h{
+  font-family:var(--font-d);
+  font-size:clamp(52px,7vw,90px);
+  font-weight:800;letter-spacing:-4.5px;line-height:.92;
+  margin-bottom:28px;
+}
+.hero-h em{font-style:normal;color:var(--v500)}
+.hero-p{font-size:17px;color:var(--d800);line-height:1.8;max-width:440px;margin-bottom:40px}
+.hero-btns{display:flex;gap:12px;margin-bottom:56px}
+.hero-stats{display:flex;gap:40px;padding-top:40px;border-top:1px solid rgba(255,255,255,.06)}
+.hs-n{font-family:var(--font-d);font-size:32px;font-weight:800;letter-spacing:-2px}
+.hs-n sup{font-size:16px;color:var(--v500)}
+.hs-l{font-size:11px;color:var(--d700);margin-top:3px;font-weight:500}
+
+/* Hero right — logo showcase */
+.hero-right{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  border-radius:var(--r-2xl);overflow:hidden;
+}
+.hr-cell{
+  padding:36px 24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  min-height:180px;transition:transform var(--dur-m) var(--ease);cursor:pointer;
+}
+.hr-cell:hover{transform:scale(1.04);z-index:1;position:relative}
+.hr-lbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+
+/* ══════════════════════════════════════════════════
+   LOGO SECTION
+══════════════════════════════════════════════════ */
+.mark-anatomy{
+  background:var(--d200);border:1px solid rgba(255,255,255,.05);
+  border-radius:var(--r-2xl);padding:56px;margin:44px 0;
+  display:flex;gap:64px;align-items:center;flex-wrap:wrap;
+}
+.mark-notes{flex:1;display:flex;flex-direction:column;gap:20px;min-width:220px}
+.mn-row{display:flex;align-items:flex-start;gap:14px}
+.mn-dot{width:22px;height:22px;border-radius:6px;flex-shrink:0;margin-top:2px}
+.mn-title{font-weight:700;font-size:14px;margin-bottom:3px}
+.mn-desc{font-size:12px;color:var(--d800);line-height:1.6}
+
+.logo-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  border-radius:var(--r-2xl);overflow:hidden;margin-top:2px;
+}
+.lg-cell{
+  min-height:200px;padding:44px 28px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  transition:transform var(--dur-m) var(--ease);cursor:pointer;position:relative;overflow:hidden;
+}
+.lg-cell:hover{transform:scale(1.04);z-index:2}
+.lg-tag{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+
+.logo-lockup{display:inline-flex;align-items:center;gap:12px}
+.logo-word{font-family:var(--font-d);font-weight:800;letter-spacing:-1px;line-height:1}
+
+.icon-strip{
+  background:var(--d200);border-radius:var(--r-2xl);
+  padding:36px 44px;margin-top:2px;
+  display:flex;gap:36px;align-items:center;justify-content:center;flex-wrap:wrap;
+}
+.ic-cell{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ic-lbl{font-size:10px;color:var(--d700);letter-spacing:2px;text-transform:uppercase;font-weight:700}
+
+/* SVG Icon reuse */
+.wmark-svg{flex-shrink:0;transition:transform var(--dur-m) var(--ease)}
+.wmark-svg:hover{transform:scale(1.08)}
+
+/* ══════════════════════════════════════════════════
+   COLOUR PALETTE
+══════════════════════════════════════════════════ */
+.pal-hero{
+  display:flex;height:200px;border-radius:var(--r-2xl);overflow:hidden;margin-top:44px;
+  box-shadow:var(--sh-l);
+}
+.ps{flex:1;position:relative;transition:flex .45s var(--ease);cursor:pointer;overflow:hidden}
+.ps:hover{flex:3.5}
+.ps-label{
+  position:absolute;bottom:0;left:0;right:0;padding:16px 20px;
+  background:linear-gradient(transparent,rgba(0,0,0,.65));
+  opacity:0;transition:opacity var(--dur-m) var(--ease);pointer-events:none;
+}
+.ps:hover .ps-label{opacity:1}
+.ps-n{font-size:14px;font-weight:700}
+.ps-h{font-size:11px;opacity:.6;font-family:monospace;letter-spacing:1px;margin-top:2px}
+
+.pal-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.pc{border-radius:var(--r-xl);overflow:hidden}
+.pc-sw{height:96px;position:relative}
+.pc-body{background:var(--d200);padding:20px;border:1px solid rgba(255,255,255,.04);border-top:none;border-radius:0 0 var(--r-xl) var(--r-xl)}
+.pc-name{font-size:14px;font-weight:700;margin-bottom:4px}
+.pc-hex{font-size:11px;color:var(--d700);font-family:monospace;letter-spacing:1px}
+.pc-role{font-size:12px;color:var(--d800);margin-top:10px;line-height:1.6}
+
+.pal-variants{margin-top:32px}
+.pv-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.pv-swatch{height:48px;border-radius:var(--r-m);flex:1;position:relative;display:flex;align-items:flex-end;padding:6px 10px;overflow:hidden;transition:transform var(--dur-m) var(--ease);cursor:pointer}
+.pv-swatch:hover{transform:translateY(-4px)}
+.pv-label{font-size:9px;font-weight:700;letter-spacing:1px;white-space:nowrap}
+
+.usage-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+.ug-card{background:var(--d200);border:1px solid rgba(255,255,255,.04);border-radius:var(--r-xl);padding:24px}
+.ug-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ug-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ug-title{font-weight:700;font-size:14px}
+.ug-body{font-size:13px;color:var(--d800);line-height:1.7}
+
+/* ══════════════════════════════════════════════════
+   TYPOGRAPHY SYSTEM
+══════════════════════════════════════════════════ */
+.ty-table{display:flex;flex-direction:column;border-radius:var(--r-2xl);overflow:hidden;margin-top:44px}
+.ty-row{
+  display:grid;grid-template-columns:160px 1fr 140px;
+  align-items:center;gap:28px;
+  padding:28px 36px;background:var(--d200);
+  border-bottom:1px solid rgba(255,255,255,.04);
+  transition:background var(--dur-m) var(--ease);
+}
+.ty-row:hover{background:var(--d300)}
+.ty-row:last-child{border-bottom:none}
+.ty-meta{font-size:10px;color:var(--d700);letter-spacing:1.2px;text-transform:uppercase;line-height:1.9;font-weight:600}
+.ty-chip{background:var(--d300);color:var(--d800);font-size:10px;padding:4px 12px;border-radius:var(--r-pill);text-align:center;white-space:nowrap}
+
+.type-scale-demo{
+  background:var(--d200);border:1px solid rgba(255,255,255,.04);
+  border-radius:var(--r-2xl);padding:44px;margin-top:16px;
+}
+
+/* ══════════════════════════════════════════════════
+   SPACING & SHAPE SYSTEM
+══════════════════════════════════════════════════ */
+.space-grid{display:flex;gap:0;flex-wrap:wrap;margin-top:44px}
+.sp-row{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04);width:100%}
+.sp-bar{background:var(--v500);height:4px;border-radius:2px;transition:width var(--dur-l) var(--ease)}
+.sp-token{font-size:11px;font-family:monospace;color:var(--v400);letter-spacing:.5px;min-width:80px}
+.sp-px{font-size:12px;color:var(--d800);min-width:48px}
+.sp-use{font-size:12px;color:var(--d700)}
+
+.radius-grid{display:flex;gap:20px;flex-wrap:wrap;margin-top:32px}
+.rr{display:flex;flex-direction:column;align-items:center;gap:12px}
+.rr-box{background:var(--v100);border:1px solid rgba(232,68,50,.2);display:flex;align-items:center;justify-content:center}
+.rr-lbl{font-size:10px;font-family:monospace;color:var(--d800);letter-spacing:.5px}
+
+/* ══════════════════════════════════════════════════
+   UI COMPONENTS
+══════════════════════════════════════════════════ */
+
+/* — BUTTONS — */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-d);font-weight:700;letter-spacing:-.2px;
+  border:none;cursor:pointer;border-radius:var(--r-m);
+  transition:all var(--dur-m) var(--ease);
+  position:relative;overflow:hidden;white-space:nowrap;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,0);
+  transition:background var(--dur-s) var(--ease);
+}
+.btn:hover::after{background:rgba(255,255,255,.07)}
+.btn:active{transform:scale(.97)}
+
+/* Sizes */
+.btn-xs{padding:6px 12px;font-size:11px;border-radius:var(--r-s)}
+.btn-sm{padding:9px 16px;font-size:12px;border-radius:10px}
+.btn-md{padding:13px 24px;font-size:14px}
+.btn-lg{padding:16px 32px;font-size:15px;border-radius:var(--r-l)}
+.btn-xl{padding:20px 40px;font-size:16px;border-radius:var(--r-l)}
+
+/* Variants */
+.btn-fill{background:var(--v500);color:#fff;box-shadow:var(--sh-v)}
+.btn-fill:hover{background:var(--v400);box-shadow:0 12px 40px rgba(232,68,50,.4);transform:translateY(-2px)}
+.btn-fill:active{background:var(--v600);transform:scale(.97);box-shadow:none}
+
+.btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.15)}
+.btn-outline:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04)}
+
+.btn-ghost{background:transparent;color:var(--d800)}
+.btn-ghost:hover{color:#fff;background:rgba(255,255,255,.06)}
+
+.btn-surface{background:var(--d300);color:#fff;border:1px solid rgba(255,255,255,.07)}
+.btn-surface:hover{background:var(--d400)}
+
+.btn-danger{background:var(--er);color:#fff}
+.btn-danger:hover{background:#F87171}
+
+.btn-success{background:var(--go);color:#fff;box-shadow:var(--sh-go)}
+.btn-success:hover{background:var(--go-l);transform:translateY(-1px)}
+
+.btn-pill{border-radius:var(--r-pill) !important}
+.btn-icon{padding:12px !important;aspect-ratio:1}
+.btn-full{width:100%}
+.btn-loading{opacity:.7;pointer-events:none}
+
+/* — BADGES / CHIPS — */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:700;letter-spacing:.5px;
+  padding:3px 10px;border-radius:var(--r-pill);
+  border:1px solid transparent;
+}
+.badge-verm{background:var(--v100);color:var(--v400);border-color:rgba(232,68,50,.2)}
+.badge-go  {background:var(--go-p);color:var(--go-l);border-color:rgba(18,185,129,.2)}
+.badge-wa  {background:var(--wa-p);color:var(--wa);border-color:rgba(245,158,11,.2)}
+.badge-er  {background:var(--er-p);color:#F87171;border-color:rgba(239,68,68,.2)}
+.badge-neut{background:var(--d300);color:var(--d800);border-color:var(--d400)}
+.badge-dot::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* Tier badges */
+.tier-a{background:linear-gradient(135deg,rgba(18,185,129,.15),rgba(18,185,129,.05));color:var(--go-l);border:1px solid rgba(18,185,129,.25);font-size:11px;font-weight:800;padding:4px 12px;border-radius:var(--r-pill)}
+.tier-b{background:linear-gradient(135deg,rgba(232,68,50,.15),rgba(232,68,50,.05));color:var(--v400);border:1px solid rgba(232,68,50,.25);font-size:11px;font-weight:800;padding:4px 12px;border-radius:var(--r-pill)}
+.tier-c{background:var(--d300);color:var(--d800);border:1px solid var(--d400);font-size:11px;font-weight:800;padding:4px 12px;border-radius:var(--r-pill)}
+
+/* — INPUTS — */
+.field{display:flex;flex-direction:column;gap:6px}
+.field-label{font-size:12px;font-weight:700;color:var(--d800);letter-spacing:.3px}
+.field-input{
+  background:var(--d200);border:1px solid var(--d400);
+  border-radius:var(--r-m);padding:13px 16px;
+  font-family:var(--font-b);font-size:14px;color:#fff;
+  outline:none;transition:border-color var(--dur-m) var(--ease), box-shadow var(--dur-m) var(--ease);
+  width:100%;
+}
+.field-input::placeholder{color:var(--d700)}
+.field-input:focus{border-color:var(--v500);box-shadow:0 0 0 3px rgba(232,68,50,.15)}
+.field-input.err{border-color:var(--er)}
+.field-input.ok{border-color:var(--go)}
+.field-hint{font-size:11px;color:var(--d700)}
+.field-err{font-size:11px;color:#F87171}
+
+.input-group{position:relative}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}
+.input-icon~.field-input{padding-left:40px}
+.input-suffix{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--d700);font-weight:600}
+
+/* Naira amount input */
+.amount-input-wrap{background:var(--d200);border:1px solid var(--d400);border-radius:var(--r-l);padding:20px;transition:border-color var(--dur-m) var(--ease)}
+.amount-input-wrap:focus-within{border-color:var(--v500);box-shadow:0 0 0 3px rgba(232,68,50,.12)}
+.amount-prefix{font-size:13px;color:var(--d700);margin-bottom:4px;font-weight:600}
+.amount-val{font-family:var(--font-d);font-size:36px;font-weight:800;letter-spacing:-2px;color:#fff;border:none;background:transparent;outline:none;width:100%;font-family:var(--font-d)}
+
+/* Slider */
+.slider-wrap{padding:4px 0}
+.slider-track{height:4px;background:var(--d400);border-radius:4px;position:relative;margin:16px 0 8px}
+.slider-fill{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,var(--v600),var(--v500));border-radius:4px}
+.slider-thumb{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--v500);border:3px solid var(--void);box-shadow:var(--sh-v);cursor:grab}
+.slider-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--d700);margin-top:4px}
+
+/* Select */
+.field-select{
+  background:var(--d200);border:1px solid var(--d400);
+  border-radius:var(--r-m);padding:13px 16px;
+  font-family:var(--font-b);font-size:14px;color:#fff;
+  outline:none;width:100%;appearance:none;cursor:pointer;
+  transition:border-color var(--dur-m) var(--ease);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%236E6B84' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:36px;
+}
+.field-select:focus{border-color:var(--v500);box-shadow:0 0 0 3px rgba(232,68,50,.15)}
+
+/* Toggle / Switch */
+.toggle-wrap{display:flex;align-items:center;gap:12px;cursor:pointer}
+.toggle-track{
+  width:44px;height:24px;border-radius:12px;
+  background:var(--d400);position:relative;
+  transition:background var(--dur-m) var(--ease);flex-shrink:0;
+}
+.toggle-track.on{background:var(--v500)}
+.toggle-thumb{
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;position:absolute;top:3px;left:3px;
+  transition:transform var(--dur-m) var(--ease);
+  box-shadow:0 1px 4px rgba(0,0,0,.3);
+}
+.toggle-track.on .toggle-thumb{transform:translateX(20px)}
+.toggle-label{font-size:14px;font-weight:500}
+
+/* Checkbox */
+.check-wrap{display:flex;align-items:center;gap:10px;cursor:pointer}
+.check-box{
+  width:18px;height:18px;border-radius:5px;
+  border:1.5px solid var(--d500);background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--dur-m) var(--ease);flex-shrink:0;
+}
+.check-box.checked{background:var(--v500);border-color:var(--v500)}
+.check-label{font-size:14px}
+
+/* — CARDS — */
+.stat-card{
+  background:var(--d200);border:1px solid rgba(255,255,255,.05);
+  border-radius:var(--r-xl);padding:24px;
+  transition:border-color var(--dur-m) var(--ease), transform var(--dur-m) var(--ease);
+}
+.stat-card:hover{border-color:rgba(232,68,50,.2);transform:translateY(-2px)}
+.sc-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px}
+.sc-val{font-family:var(--font-d);font-size:28px;font-weight:800;letter-spacing:-1.5px;margin-bottom:4px}
+.sc-lbl{font-size:12px;color:var(--d800)}
+.sc-delta{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:2px 8px;border-radius:var(--r-pill)}
+.sc-delta.up{color:var(--go-l);background:var(--go-p)}
+.sc-delta.down{color:#F87171;background:var(--er-p)}
+
+/* Balance card — always-on brand */
+.balance-card{
+  background:linear-gradient(135deg,#1A0804,#250E08,#3D1208);
+  border:1px solid rgba(232,68,50,.18);
+  border-radius:var(--r-xl);padding:24px;
+  position:relative;overflow:hidden;
+}
+.balance-card::before{
+  content:'';position:absolute;
+  top:-40px;right:-40px;width:160px;height:160px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(232,68,50,.2),transparent 70%);
+}
+.bc-label{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px;position:relative;z-index:1}
+.bc-amount{font-family:var(--font-d);font-size:34px;font-weight:800;letter-spacing:-2px;color:#fff;margin-bottom:20px;position:relative;z-index:1}
+.bc-row{display:flex;gap:10px;position:relative;z-index:1}
+.bc-chip{flex:1;background:rgba(255,255,255,.08);border-radius:12px;padding:12px}
+.bc-chip-l{font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:3px}
+.bc-chip-v{font-size:14px;font-weight:700;color:#fff}
+.bc-chip-v.g{color:#3DEDB5}
+.bc-chip-v.r{color:var(--v400)}
+
+/* Loan card */
+.loan-card{
+  background:var(--d200);border:1px solid rgba(255,255,255,.05);
+  border-radius:var(--r-xl);padding:20px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.lc-head{display:flex;justify-content:space-between;align-items:flex-start}
+.lc-title{font-family:var(--font-d);font-size:16px;font-weight:700}
+.lc-amt{font-family:var(--font-d);font-size:24px;font-weight:800;letter-spacing:-1px;color:var(--v400)}
+.lc-progress{height:4px;background:var(--d400);border-radius:4px;overflow:hidden}
+.lc-bar{height:100%;background:linear-gradient(90deg,var(--v600),var(--v500));border-radius:4px;transition:width var(--dur-xl) var(--ease)}
+.lc-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--d800)}
+
+/* Transaction item */
+.tx-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.tx-item:last-child{border-bottom:none}
+.tx-icon{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.tx-info{flex:1}
+.tx-name{font-size:13px;font-weight:600}
+.tx-date{font-size:11px;color:var(--d700);margin-top:1px}
+.tx-amount{font-size:14px;font-weight:700}
+.tx-amount.cr{color:var(--go)}
+
+/* — NOTIFICATIONS / TOASTS — */
+.toast{
+  display:flex;align-items:center;gap:12px;
+  background:var(--d300);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r-l);padding:14px 18px;
+  box-shadow:var(--sh-l);
+  animation:slideUp var(--dur-l) var(--ease) both;
+}
+.toast-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.toast-body{flex:1}
+.toast-title{font-size:13px;font-weight:700}
+.toast-msg{font-size:12px;color:var(--d800);margin-top:2px}
+.toast-close{font-size:16px;color:var(--d700);cursor:pointer;flex-shrink:0;transition:color var(--dur-s) var(--ease)}
+.toast-close:hover{color:#fff}
+.toast.success{border-color:rgba(18,185,129,.2)}
+.toast.error  {border-color:rgba(239,68,68,.2)}
+.toast.warn   {border-color:rgba(245,158,11,.2)}
+.toast.info   {border-color:rgba(232,68,50,.2)}
+
+/* — MODALS / SHEETS — */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.75);
+  display:flex;align-items:center;justify-content:center;
+  z-index:var(--z-modal);backdrop-filter:blur(4px);
+  animation:fadeIn var(--dur-m) var(--ease) both;
+}
+.modal-box{
+  background:var(--d200);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r-2xl);padding:36px;width:400px;max-width:90vw;
+  animation:scaleIn var(--dur-l) var(--ease) both;box-shadow:var(--sh-xl);
+}
+.modal-title{font-family:var(--font-d);font-size:22px;font-weight:800;letter-spacing:-1px;margin-bottom:10px}
+.modal-body{font-size:14px;color:var(--d800);line-height:1.7;margin-bottom:28px}
+.modal-actions{display:flex;gap:12px;justify-content:flex-end}
+
+/* Bottom sheet */
+.sheet{
+  background:var(--d200);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r-2xl) var(--r-2xl) 0 0;
+  padding:32px;width:100%;max-width:480px;
+  animation:slideUp var(--dur-l) var(--ease) both;
+}
+.sheet-handle{width:40px;height:4px;background:var(--d500);border-radius:2px;margin:0 auto 24px}
+
+/* — PROGRESS / LOADERS — */
+.progress-bar{height:8px;background:var(--d400);border-radius:4px;overflow:hidden}
+.pb-fill{height:100%;border-radius:4px;transition:width var(--dur-xl) var(--ease)}
+.pb-fill.v{background:linear-gradient(90deg,var(--v600),var(--v500))}
+.pb-fill.g{background:linear-gradient(90deg,#0D9466,var(--go))}
+
+.spinner{
+  width:24px;height:24px;border-radius:50%;
+  border:2.5px solid var(--d400);border-top-color:var(--v500);
+  animation:spin .8s linear infinite;
+  display:inline-block;
+}
+.spinner-lg{width:40px;height:40px;border-width:3px}
+
+/* Skeleton */
+.skel{background:linear-gradient(90deg,var(--d300) 25%,var(--d400) 50%,var(--d300) 75%);background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite;border-radius:var(--r-s)}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* — AVATAR STACK — */
+.avatar{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;background:var(--v500);color:#fff;
+  border:2px solid var(--void);flex-shrink:0;
+}
+.avatar-stack{display:flex}
+.avatar-stack .avatar{margin-left:-10px}
+.avatar-stack .avatar:first-child{margin-left:0}
+
+/* — LIST ITEMS — */
+.list-item{
+  display:flex;align-items:center;gap:14px;padding:14px 0;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  transition:background var(--dur-s) var(--ease);cursor:pointer;
+}
+.list-item:hover{background:rgba(255,255,255,.02);margin:0 -16px;padding:14px 16px;border-radius:var(--r-m)}
+.li-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.li-content{flex:1}
+.li-title{font-size:14px;font-weight:600}
+.li-sub{font-size:12px;color:var(--d800);margin-top:2px}
+.li-value{font-size:14px;font-weight:700;text-align:right}
+.li-chevron{font-size:14px;color:var(--d700)}
+
+/* — NAVIGATION BAR — */
+.bottom-nav{
+  display:flex;justify-content:space-around;
+  background:var(--d100);border-top:1px solid rgba(255,255,255,.07);
+  padding:10px 0 16px;
+}
+.bn-tab{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;cursor:pointer}
+.bn-icon{font-size:20px;opacity:.35;transition:opacity var(--dur-m) var(--ease)}
+.bn-label{font-size:10px;font-weight:600;color:var(--d700);transition:color var(--dur-m) var(--ease)}
+.bn-pip{width:4px;height:4px;border-radius:50%;background:var(--v500);margin-top:2px;opacity:0;transition:opacity var(--dur-m) var(--ease)}
+.bn-tab.active .bn-icon{opacity:1}
+.bn-tab.active .bn-label{color:var(--v400)}
+.bn-tab.active .bn-pip{opacity:1}
+
+/* — COLLATERAL CHECKS — */
+.coll-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.coll-check{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--d500);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;transition:all var(--dur-m) var(--ease)}
+.coll-check.on{background:var(--go);border-color:var(--go);color:#fff}
+.coll-text{font-size:13px;flex:1}
+.coll-detail{font-size:11px;color:var(--d800)}
+
+/* — SECTION DIVIDER — */
+.divider{border:none;border-top:1px solid rgba(255,255,255,.05)}
+
+/* ══════════════════════════════════════════════════
+   MOTION PRINCIPLES
+══════════════════════════════════════════════════ */
+
+/* Core keyframes */
+@keyframes fadeIn    {from{opacity:0}to{opacity:1}}
+@keyframes fadeOut   {from{opacity:1}to{opacity:0}}
+@keyframes slideUp   {from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideDown {from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn   {from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes scaleOut  {from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.94)}}
+@keyframes bounce    {0%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}60%{transform:translateY(-2px)}}
+@keyframes pulse     {0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.92)}}
+@keyframes float     {0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes spin      {to{transform:rotate(360deg)}}
+@keyframes spin-slow {to{transform:rotate(360deg)}}
+@keyframes barGrow   {from{width:0}to{width:var(--target-w,100%)}}
+@keyframes countUp   {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ping      {75%,100%{transform:scale(2);opacity:0}}
+@keyframes ripple    {to{transform:scale(4);opacity:0}}
+@keyframes glow-pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,68,50,.4)}50%{box-shadow:0 0 0 8px rgba(232,68,50,0)}}
+
+/* Motion utility classes */
+.anim-float{animation:float 3s ease-in-out infinite}
+.anim-pulse{animation:pulse 2s ease-in-out infinite}
+.anim-spin {animation:spin .8s linear infinite}
+.anim-spin-slow{animation:spin-slow 6s linear infinite}
+.anim-bounce{animation:bounce .6s var(--ease) both}
+.anim-fade-up{animation:slideUp var(--dur-l) var(--ease) both}
+
+/* Stagger delays */
+.delay-1{animation-delay:50ms}
+.delay-2{animation-delay:100ms}
+.delay-3{animation-delay:150ms}
+.delay-4{animation-delay:200ms}
+.delay-5{animation-delay:250ms}
+.delay-6{animation-delay:300ms}
+
+/* Motion demo boxes */
+.motion-demo{
+  background:var(--d200);border:1px solid rgba(255,255,255,.05);
+  border-radius:var(--r-xl);padding:36px;
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+  min-height:140px;cursor:pointer;
+}
+.motion-demo:hover .md-target{animation:var(--demo-anim) .6s var(--ease) both}
+.md-target{width:48px;height:48px;border-radius:14px;background:var(--v500);display:flex;align-items:center;justify-content:center;font-size:20px}
+.md-name{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--d800)}
+.md-desc{font-size:12px;color:var(--d700);text-align:center;line-height:1.6}
+
+/* ══════════════════════════════════════════════════
+   APP SCREENS
+══════════════════════════════════════════════════ */
+.mode-toggle{
+  display:inline-flex;background:var(--d200);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r-pill);padding:4px;
+}
+.mt-btn{
+  padding:8px 22px;border-radius:var(--r-pill);font-size:13px;font-weight:700;
+  cursor:pointer;border:none;color:var(--d800);background:none;
+  transition:all var(--dur-m) var(--ease);font-family:var(--font-b);
+}
+.mt-btn.on{background:var(--v500);color:#fff;box-shadow:var(--sh-v)}
+
+.phones-row{display:flex;gap:24px;overflow-x:auto;padding-bottom:16px;scrollbar-width:none}
+.phones-row::-webkit-scrollbar{display:none}
+
+.phone-frame{
+  flex-shrink:0;width:276px;
+  border-radius:42px;overflow:hidden;position:relative;
+  box-shadow:var(--sh-xl),0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.08);
+  border:1.5px solid rgba(255,255,255,.08);
+}
+.phone-bar{position:absolute;top:0;left:50%;transform:translateX(-50%);width:82px;height:28px;z-index:20;border-radius:0 0 14px 14px}
+.screen{min-height:600px;display:flex;flex-direction:column;overflow:hidden}
+
+/* Dark screen tokens */
+.s-dk{--sbg:#141318;--ss1:#1C1A22;--ss2:#252330;--ss3:#2F2C3E;--sf1:#fff;--sf2:#F0EDF8;--sf3:#9D97B8;--sf4:#6E6B84;--sbr:rgba(255,255,255,.06)}
+/* Light screen tokens */
+.s-lk{--sbg:#FDFCFB;--ss1:#fff;--ss2:#F6F4F0;--ss3:#EDEAE4;--sf1:#0D0C10;--sf2:#1C1A22;--sf3:#524F68;--sf4:#9D97B8;--sbr:rgba(0,0,0,.06)}
+
+/* Shared screen atoms */
+.s-status{display:flex;justify-content:space-between;padding:12px 18px 0;font-size:10px;font-weight:700;color:var(--sf4)}
+.s-hdr{padding:6px 18px 14px;display:flex;justify-content:space-between;align-items:center}
+.s-greeting{font-size:12px;color:var(--sf3)}
+.s-name{font-family:var(--font-d);font-size:20px;font-weight:800;letter-spacing:-.8px;color:var(--sf1);margin-top:2px}
+.s-avatar{width:36px;height:36px;border-radius:11px;background:var(--v500);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.s-bal{
+  margin:0 14px 14px;padding:18px;border-radius:var(--r-l);
+  background:linear-gradient(135deg,#1A0804,#250E08,#3D1208);
+  border:1px solid rgba(232,68,50,.16);position:relative;overflow:hidden;
+}
+.s-bal::after{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(232,68,50,.18),transparent 70%)}
+.sbl{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:3px;position:relative;z-index:1}
+.sba{font-family:var(--font-d);font-size:26px;font-weight:800;letter-spacing:-2px;color:#fff;margin-bottom:14px;position:relative;z-index:1}
+.sbc{display:flex;gap:7px;position:relative;z-index:1}
+.sbci{flex:1;background:rgba(255,255,255,.08);border-radius:9px;padding:9px 8px}
+.sbci-l{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:2px}
+.sbci-v{font-size:12px;font-weight:700;color:#fff}
+.sbci-v.g{color:#3DEDB5}.sbci-v.r{color:var(--v400)}
+
+.s-qa{display:flex;justify-content:space-around;padding:2px 14px 14px}
+.s-qi{display:flex;flex-direction:column;align-items:center;gap:5px}
+.s-qb{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.s-ql{font-size:9px;font-weight:700;letter-spacing:.2px;color:var(--sf3)}
+
+.s-nudge{margin:0 14px 12px;padding:10px 12px;border-radius:var(--r-m);display:flex;align-items:center;gap:9px;border:1px solid rgba(18,185,129,.22);background:rgba(18,185,129,.06)}
+.sn-dot{width:7px;height:7px;border-radius:50%;background:var(--go);flex-shrink:0;animation:pulse 2s ease-in-out infinite}
+.sn-txt{flex:1;font-size:11px;line-height:1.4;color:var(--sf2)}
+.sn-txt b{color:var(--go)}
+
+.s-tx-hd{display:flex;justify-content:space-between;padding:2px 14px 8px}
+.s-tx-tl{font-family:var(--font-d);font-size:14px;font-weight:700;letter-spacing:-.3px;color:var(--sf1)}
+.s-tx-sl{font-size:12px;font-weight:700;color:var(--v400)}
+.s-tx-i{display:flex;align-items:center;gap:9px;padding:9px 14px;border-top:1px solid var(--sbr)}
+.s-tx-ic{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.s-tx-n{font-size:12px;font-weight:600;color:var(--sf1)}
+.s-tx-d{font-size:10px;margin-top:1px;color:var(--sf4)}
+.s-tx-v{font-size:12px;font-weight:700;color:var(--sf1)}
+.s-tx-v.pos{color:var(--go)}
+
+.s-bnav{margin-top:auto;display:flex;justify-content:space-around;padding:10px 8px 18px;border-top:1px solid var(--sbr);background:var(--sbg)}
+.s-bi{display:flex;flex-direction:column;align-items:center;gap:4px}
+.s-bic{font-size:17px}
+.s-blb{font-size:9px;font-weight:700}
+.s-bpip{width:4px;height:4px;border-radius:50%;background:var(--v500)}
+
+/* Borrow screen */
+.s-bwhd{display:flex;align-items:center;gap:9px;padding:6px 14px 14px}
+.s-bkb{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--ss2);color:var(--sf1)}
+.s-bwt{font-family:var(--font-d);font-size:17px;font-weight:800;letter-spacing:-.5px;color:var(--sf1)}
+.s-tier{margin:0 14px 14px;padding:12px;border-radius:var(--r-m);display:flex;align-items:center;gap:10px;background:var(--v100);border:1px solid rgba(232,68,50,.2)}
+.s-tbg{font-size:10px;font-weight:800;color:var(--v400);background:rgba(232,68,50,.15);border:1px solid rgba(232,68,50,.22);padding:2px 8px;border-radius:var(--r-pill)}
+.s-tlm{font-size:10px;margin-top:3px;color:var(--sf4)}
+.s-tsc{font-family:var(--font-d);font-size:20px;font-weight:800;letter-spacing:-1px;color:var(--v400);margin-left:auto}
+.s-slw{padding:0 14px 14px}
+.s-sll{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;color:var(--sf4)}
+.s-slv{font-family:var(--font-d);font-size:30px;font-weight:800;letter-spacing:-2px;color:var(--sf1);margin-bottom:12px}
+.s-sltr{height:4px;border-radius:4px;background:var(--ss3);margin-bottom:5px;position:relative}
+.s-slf{height:100%;width:48%;border-radius:4px;background:linear-gradient(90deg,var(--v600),var(--v500))}
+.s-slth{width:17px;height:17px;border-radius:50%;position:absolute;top:50%;transform:translateY(-50%);left:calc(48% - 8.5px);background:var(--v500);border:3px solid var(--ss1)}
+.s-slr{display:flex;justify-content:space-between;font-size:10px;color:var(--sf4)}
+.s-chips{display:flex;gap:7px;padding:0 14px 12px}
+.s-chip{flex:1;border-radius:var(--r-m);padding:11px;border:1px solid var(--sbr);background:var(--ss2)}
+.s-chl{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;color:var(--sf4)}
+.s-chv{font-size:14px;font-weight:700}
+.s-coll{margin:0 14px 12px;border-radius:var(--r-m);padding:13px;border:1px solid var(--sbr);background:var(--ss2)}
+.s-collh{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:9px;color:var(--sf4)}
+.s-cr{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.s-cc{width:15px;height:15px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;border:1.5px solid}
+.s-ct{font-size:11px;color:var(--sf2)}
+.s-cta{background:var(--v500);color:#fff;border-radius:var(--r-m);padding:14px;margin:auto 14px 16px;text-align:center;font-family:var(--font-d);font-weight:800;font-size:13px}
+
+/* Score screen */
+.s-cshd{padding:6px 14px 4px;font-family:var(--font-d);font-size:18px;font-weight:800;letter-spacing:-.6px;color:var(--sf1)}
+.s-cssb{font-size:11px;padding:0 14px 10px;color:var(--sf4)}
+.s-gauge{display:flex;flex-direction:column;align-items:center;padding:4px 14px 10px}
+.s-gnum{font-family:var(--font-d);font-size:44px;font-weight:800;letter-spacing:-3px;color:var(--sf1)}
+.s-glbl{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;color:var(--sf4)}
+.s-gt{font-size:10px;font-weight:800;padding:3px 12px;border-radius:var(--r-pill);background:var(--v100);border:1px solid rgba(232,68,50,.2);color:var(--v400)}
+.s-sff{padding:0 14px 10px}
+.s-sfh{font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:-.3px;margin-bottom:10px;color:var(--sf1)}
+.s-sfi{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.s-sfic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.s-sfm{flex:1}
+.s-sfn{font-size:11px;font-weight:600;margin-bottom:3px;color:var(--sf1)}
+.s-sfb{height:3px;border-radius:3px;overflow:hidden;background:var(--ss3)}
+.s-sfbi{height:100%;border-radius:3px}
+.s-sfp{font-size:11px;font-weight:700;min-width:28px;text-align:right}
+.s-unlock{margin:0 14px 14px;padding:12px;border-radius:var(--r-m);display:flex;align-items:center;gap:9px;background:var(--v100);border:1px solid rgba(232,68,50,.18)}
+.s-ult{font-size:11px;line-height:1.5;flex:1;color:var(--sf2)}
+.s-ulb{background:var(--v500);color:#fff;border-radius:8px;padding:6px 10px;font-size:10px;font-weight:800;flex-shrink:0}
+
+/* Ajo screen */
+.s-ajohd{padding:6px 14px 14px;font-family:var(--font-d);font-size:18px;font-weight:800;letter-spacing:-.6px;color:var(--sf1)}
+.s-ajo-card{margin:0 14px 14px;border-radius:var(--r-l);padding:16px;background:linear-gradient(135deg,var(--d300),var(--d400));border:1px solid rgba(255,255,255,.08)}
+.s-ac-name{font-family:var(--font-d);font-size:14px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px;color:var(--sf1)}
+.s-ac-mem{font-size:10px;color:var(--sf4);margin-bottom:12px}
+.s-ac-prog{height:4px;border-radius:4px;background:var(--d500);margin-bottom:6px}
+.s-ac-fill{height:100%;border-radius:4px;width:62%;background:linear-gradient(90deg,var(--v600),var(--v500))}
+.s-ac-row{display:flex;justify-content:space-between;font-size:11px}
+.s-ac-badge{font-size:9px;font-weight:800;color:var(--v400);background:var(--v100);border:1px solid rgba(232,68,50,.2);padding:2px 8px;border-radius:var(--r-pill);margin-top:10px;display:inline-block}
+.s-ajo-list{padding:0 14px}
+.s-ajo-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--sbr)}
+.s-aji-av{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.s-aji-n{font-size:12px;font-weight:600;color:var(--sf1)}
+.s-aji-s{font-size:10px;color:var(--sf4);margin-top:1px}
+.s-aji-v{font-size:12px;font-weight:700;margin-left:auto}
+.s-aji-v.ok{color:var(--go)}.s-aji-v.pend{color:var(--wa)}
+
+.phone-label{text-align:center;margin-top:14px}
+.phone-label b{font-size:13px;font-weight:700;display:block;color:#fff}
+.phone-label span{font-size:11px;color:var(--d700)}
+
+/* ══════════════════════════════════════════════════
+   SOCIAL KIT
+══════════════════════════════════════════════════ */
+.social-section-title{
+  font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;
+  color:var(--v500);margin:48px 0 20px;display:flex;align-items:center;gap:8px;
+}
+.social-section-title::before{content:'';width:16px;height:1px;background:var(--v500)}
+.social-label{font-size:11px;color:var(--d700);letter-spacing:1px;text-transform:uppercase;margin-top:12px;text-align:center}
+
+/* Twitter / X banner — renders at 750×250, export 2× = 1500×500 */
+.tw-banner{
+  width:750px;height:250px;border-radius:var(--r-xl);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;padding:0 56px;gap:36px;
+  background:var(--void);
+  box-shadow:var(--sh-l);
+}
+.tw-banner::before{content:'';position:absolute;top:-60px;left:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(232,68,50,.22),transparent 65%)}
+.tw-banner::after{content:'';position:absolute;bottom:-40px;right:80px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(18,185,129,.1),transparent 65%)}
+.tw-grain{position:absolute;inset:0;opacity:.02;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+.tw-content{position:relative;z-index:1}
+.tw-logo-line{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.tw-wordmark{font-family:var(--font-d);font-size:52px;font-weight:800;letter-spacing:-3px;line-height:1}
+.tw-tagline{font-size:16px;color:rgba(255,255,255,.5);font-weight:400}
+.tw-url{position:absolute;right:56px;bottom:28px;font-size:12px;color:rgba(255,255,255,.22);letter-spacing:2px;text-transform:uppercase;z-index:1}
+.tw-stat-strip{position:absolute;right:56px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:1}
+.tw-stat{text-align:right}
+.tw-stat-n{font-family:var(--font-d);font-size:22px;font-weight:800;letter-spacing:-1.5px}
+.tw-stat-l{font-size:11px;color:rgba(255,255,255,.4);margin-top:1px}
+
+/* LinkedIn banner — 1584×396 → render 792×198 */
+.li-banner{
+  width:792px;height:198px;border-radius:var(--r-xl);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;padding:0 56px;gap:32px;
+  background:linear-gradient(120deg,#1A0804 0%,#0D0C10 50%,#1C1A22 100%);
+  box-shadow:var(--sh-l);
+}
+.li-banner::before{content:'';position:absolute;top:-40px;left:-40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(232,68,50,.18),transparent 65%)}
+.li-content{position:relative;z-index:1}
+.li-eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--v400);margin-bottom:10px}
+.li-wordmark{font-family:var(--font-d);font-size:36px;font-weight:800;letter-spacing:-2px;line-height:1;margin-bottom:8px}
+.li-tagline{font-size:14px;color:rgba(255,255,255,.5)}
+.li-tags{position:absolute;right:56px;top:50%;transform:translateY(-50%);display:flex;gap:8px;z-index:1}
+.li-tag{padding:5px 14px;border-radius:var(--r-pill);font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
+
+/* Profile pictures */
+.pp{
+  width:120px;height:120px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  box-shadow:var(--sh-l);
+}
+.pp::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.14),transparent 55%)}
+
+.pp-sq{width:120px;height:120px;border-radius:28px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:var(--sh-l)}
+
+/* Instagram Story — 1080×1920 → 270×480 */
+.ig-story{
+  width:270px;height:480px;border-radius:28px;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 24px;
+  box-shadow:var(--sh-xl);
+}
+.ig-story-footer{position:absolute;bottom:24px;font-size:10px;color:rgba(255,255,255,.22);letter-spacing:2px;text-transform:uppercase;z-index:1}
+.igs-brand{display:flex;align-items:center;gap:10px;margin-bottom:20px;position:relative;z-index:1}
+.igs-wordmark{font-family:var(--font-d);font-size:32px;font-weight:800;letter-spacing:-1.5px}
+.igs-tagline{font-size:13px;color:rgba(255,255,255,.55);text-align:center;line-height:1.65;position:relative;z-index:1}
+.igs-stat{font-family:var(--font-d);font-size:56px;font-weight:800;letter-spacing:-4px;line-height:1;position:relative;z-index:1}
+.igs-stat-l{font-size:16px;font-weight:700;margin-bottom:6px;position:relative;z-index:1}
+.igs-sub{font-size:13px;color:rgba(255,255,255,.5);text-align:center;line-height:1.6;margin-top:10px;position:relative;z-index:1;max-width:200px}
+.igs-cta{margin-top:28px;background:var(--v500);color:#fff;padding:13px 28px;border-radius:var(--r-pill);font-size:13px;font-weight:800;position:relative;z-index:1;letter-spacing:.3px}
+.igs-eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--v400);margin-bottom:12px;position:relative;z-index:1}
+
+/* Square post — 1080×1080 → 300×300 */
+.sq-post{
+  width:300px;height:300px;border-radius:20px;
+  position:relative;overflow:hidden;
+  padding:28px;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:var(--sh-l);
+  background:var(--void);
+}
+.sq-tag{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--v400);position:relative;z-index:1}
+.sq-text{font-family:var(--font-d);font-size:22px;font-weight:800;letter-spacing:-.8px;position:relative;z-index:1;line-height:1.25;color:#fff}
+.sq-text .hi{color:var(--v400)}
+.sq-footer{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.sq-logo-sm{display:flex;align-items:center;gap:8px}
+.sq-wm{font-family:var(--font-d);font-size:14px;font-weight:800;letter-spacing:-.3px}
+.sq-url{font-size:10px;color:rgba(255,255,255,.25);letter-spacing:1.5px;text-transform:uppercase}
+
+/* ══════════════════════════════════════════════════
+   VOICE
+══════════════════════════════════════════════════ */
+.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
+.vc{background:var(--d200);border:1px solid rgba(255,255,255,.04);border-radius:var(--r-2xl);padding:32px}
+.vc-em{font-size:28px;margin-bottom:16px}
+.vc-t{font-family:var(--font-d);font-size:18px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.vc-d{font-size:13px;color:var(--d800);line-height:1.65;margin-bottom:16px}
+.vc-eg{background:var(--d300);border-radius:var(--r-l);padding:16px}
+.do  {font-size:12px;color:var(--go);font-weight:700;margin-bottom:6px;line-height:1.5}
+.dont{font-size:12px;color:rgba(239,68,68,.45);text-decoration:line-through;line-height:1.5}
+
+.tl-list{margin-top:44px}
+.tl-item{display:flex;align-items:baseline;gap:20px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.05);transition:color var(--dur-m) var(--ease);cursor:default}
+.tl-item:hover .tl-txt{color:var(--v400)}
+.tl-n{font-size:11px;color:var(--d500);letter-spacing:2px;width:24px;flex-shrink:0;font-weight:700}
+.tl-txt{font-family:var(--font-d);font-size:clamp(20px,3vw,36px);font-weight:800;letter-spacing:-1.5px;flex:1;transition:color var(--dur-m) var(--ease)}
+.tl-c{font-size:12px;color:var(--d700);max-width:180px;text-align:right;line-height:1.5}
+
+/* ══════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════ */
+footer{border-top:1px solid rgba(255,255,255,.05);padding:64px 44px;text-align:center}
+.ft-wordmark{font-family:var(--font-d);font-size:24px;font-weight:800;letter-spacing:-1px;color:var(--v400);margin-bottom:12px}
+.ft-sub{font-size:13px;color:var(--d700)}
+
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════ -->
+<nav>
+  <div class="nav-brand">
+    <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
+      <rect width="40" height="40" rx="11" fill="#E84432"/>
+      <path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/>
+    </svg>
+    <span class="nav-word">Wrise</span>
+    <span class="nav-badge">Design System</span>
+  </div>
+  <div class="nav-links">
+    <a href="#logo">Logo</a>
+    <a href="#colour">Colour</a>
+    <a href="#type">Type</a>
+    <a href="#space">Space</a>
+    <a href="#components">Components</a>
+    <a href="#motion">Motion</a>
+    <a href="#screens">Screens</a>
+    <a href="#social">Social</a>
+    <a href="#voice">Voice</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ═════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Complete Design System &nbsp;·&nbsp; <b>Brand v4 — Vermillion</b></div>
+      <h1 class="hero-h">
+        Built for<br>how <em>Nigeria</em><br>rises.
+      </h1>
+      <p class="hero-p">Everything in one place — logo, colour, typography, spacing, components, motion, app screens, and social kit. Built on the Vermillion palette from Brand v4.</p>
+      <div class="hero-btns">
+        <button class="btn btn-fill btn-lg" onclick="document.getElementById('components').scrollIntoView({behavior:'smooth'})">Explore Components ↓</button>
+        <button class="btn btn-outline btn-lg" onclick="document.getElementById('screens').scrollIntoView({behavior:'smooth'})">App Screens →</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hs-n">9<sup>+</sup></div><div class="hs-l">System sections</div></div>
+        <div><div class="hs-n">40<sup>+</sup></div><div class="hs-l">UI components</div></div>
+        <div><div class="hs-n">5<sup>+</sup></div><div class="hs-l">App screens</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hr-cell" style="background:var(--d100)">
+        <svg width="48" height="48" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <div style="font-family:var(--font-d);font-size:26px;font-weight:800;letter-spacing:-1.2px">Wrise</div>
+        <span class="hr-lbl" style="color:var(--d700)">On Dark</span>
+      </div>
+      <div class="hr-cell" style="background:#F6F4F0">
+        <svg width="48" height="48" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <div style="font-family:var(--font-d);font-size:26px;font-weight:800;letter-spacing:-1.2px;color:#0D0C10">Wrise</div>
+        <span class="hr-lbl" style="color:#9B8F80">On Light</span>
+      </div>
+      <div class="hr-cell" style="background:var(--v500)">
+        <svg width="48" height="48" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="rgba(255,255,255,.18)"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <div style="font-family:var(--font-d);font-size:26px;font-weight:800;letter-spacing:-1.2px">Wrise</div>
+        <span class="hr-lbl" style="color:rgba(255,255,255,.45)">On Brand</span>
+      </div>
+      <div class="hr-cell" style="background:#fff">
+        <svg width="48" height="48" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <div style="font-family:var(--font-d);font-size:26px;font-weight:800;letter-spacing:-1.2px;color:#0D0C10">Wrise</div>
+        <span class="hr-lbl" style="color:#C0B8B0">On White</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LOGO ═════════════════════════════════════════ -->
+<section class="sect" id="logo">
+<div class="page">
+  <div class="sect-label">01 — Logo</div>
+  <h2 class="sect-title">The Wrise Mark</h2>
+  <p class="sect-sub">A solid filled W — not a stroke, not a chart line. The two inner peaks point upward as arrows, encoding "rise" into the letter itself. Vermillion on any background. Three colours, one shape, zero decoration.</p>
+
+  <!-- Anatomy -->
+  <div class="mark-anatomy">
+    <svg width="120" height="120" viewBox="0 0 40 40" fill="none" class="anim-float" style="flex-shrink:0;filter:drop-shadow(0 16px 48px rgba(232,68,50,.35))">
+      <rect width="40" height="40" rx="11" fill="#E84432"/>
+      <path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/>
+    </svg>
+    <div class="mark-notes">
+      <div class="mn-row">
+        <div class="mn-dot" style="background:#E84432"></div>
+        <div><div class="mn-title">Vermillion field</div><div class="mn-desc">The badge container. Vermillion is singular in Nigerian fintech — warm-red that signals energy and confidence, owned by Wrise.</div></div>
+      </div>
+      <div class="mn-row">
+        <div class="mn-dot" style="background:#fff;border:1px solid rgba(255,255,255,.2)"></div>
+        <div><div class="mn-title">Solid white W</div><div class="mn-desc">Filled, not stroked. The two inner peaks sharpen to upward-pointing arrows — "rise" lives in the silhouette. Reads at any size.</div></div>
+      </div>
+      <div class="mn-row">
+        <div class="mn-dot" style="background:var(--d200);border:1px solid rgba(255,255,255,.1)"></div>
+        <div><div class="mn-title">No gradients, no effects</div><div class="mn-desc">The mark is a flat shape. Scalable to 8px favicon, printable on any surface, carvable in any material.</div></div>
+      </div>
+    </div>
+    <!-- Full lockup -->
+    <div style="flex-shrink:0;display:flex;flex-direction:column;gap:20px;align-items:center">
+      <div class="logo-lockup">
+        <svg width="60" height="60" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <span class="logo-word" style="font-size:42px">Wrise</span>
+      </div>
+      <span style="font-size:10px;color:var(--d700);letter-spacing:2px;text-transform:uppercase">Standard Lockup</span>
+      <!-- Stacked -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <svg width="52" height="52" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <span class="logo-word" style="font-size:24px">Wrise</span>
+      </div>
+      <span style="font-size:10px;color:var(--d700);letter-spacing:2px;text-transform:uppercase">Stacked Lockup</span>
+    </div>
+  </div>
+
+  <!-- Logo variants -->
+  <div class="logo-grid">
+    <div class="lg-cell" style="background:var(--void)">
+      <div class="logo-lockup"><svg width="44" height="44" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg><span class="logo-word" style="font-size:28px">Wrise</span></div>
+      <span class="lg-tag" style="color:var(--d600)">Primary / Dark</span>
+    </div>
+    <div class="lg-cell" style="background:var(--c000)">
+      <div class="logo-lockup"><svg width="44" height="44" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg><span class="logo-word" style="font-size:28px;color:#0D0C10">Wrise</span></div>
+      <span class="lg-tag" style="color:#9B8888">On Light</span>
+    </div>
+    <div class="lg-cell" style="background:var(--v500)">
+      <div class="logo-lockup"><svg width="44" height="44" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="rgba(255,255,255,.18)"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg><span class="logo-word" style="font-size:28px">Wrise</span></div>
+      <span class="lg-tag" style="color:rgba(255,255,255,.45)">On Vermillion</span>
+    </div>
+  </div>
+
+  <!-- Icon variants -->
+  <div class="icon-strip">
+    <div class="ic-cell">
+      <svg class="wmark-svg" width="72" height="72" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+      <span class="ic-lbl">App Icon</span>
+    </div>
+    <div class="ic-cell">
+      <svg class="wmark-svg" width="72" height="72" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="20" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+      <span class="ic-lbl">Circle</span>
+    </div>
+    <div class="ic-cell">
+      <svg class="wmark-svg" width="72" height="72" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#fff"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="#E84432"/></svg>
+      <span class="ic-lbl">Reversed</span>
+    </div>
+    <div class="ic-cell">
+      <svg class="wmark-svg" width="72" height="72" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#0D0C10"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="#E84432"/></svg>
+      <span class="ic-lbl">On Void</span>
+    </div>
+    <div class="ic-cell">
+      <svg class="wmark-svg" width="72" height="72" viewBox="0 0 40 40" fill="none"><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="#E84432"/></svg>
+      <span class="ic-lbl">Mark Only</span>
+    </div>
+    <div class="ic-cell">
+      <svg class="wmark-svg" width="72" height="72" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432" opacity=".15"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="#E84432"/></svg>
+      <span class="ic-lbl">Ghost</span>
+    </div>
+    <div class="ic-cell">
+      <svg class="wmark-svg" width="72" height="72" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#12B981"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+      <span class="ic-lbl">Success</span>
+    </div>
+    <div class="ic-cell">
+      <svg class="wmark-svg" width="72" height="72" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="11" fill="url(#gfavg)"/>
+        <path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/>
+        <defs><linearGradient id="gfavg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#E84432"/><stop offset="1" stop-color="#C73320"/></linearGradient></defs>
+      </svg>
+      <span class="ic-lbl">Gradient</span>
+    </div>
+  </div>
+
+  <!-- Size guide -->
+  <div class="card card-p" style="margin-top:16px">
+    <div class="sect-label" style="margin-bottom:20px">Size Guide</div>
+    <div style="display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <svg width="16" height="16" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <span style="font-size:10px;color:var(--d700)">16px</span><span style="font-size:9px;color:var(--d600)">Favicon</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <svg width="24" height="24" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <span style="font-size:10px;color:var(--d700)">24px</span><span style="font-size:9px;color:var(--d600)">List row</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <span style="font-size:10px;color:var(--d700)">32px</span><span style="font-size:9px;color:var(--d600)">Notification</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <svg width="48" height="48" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <span style="font-size:10px;color:var(--d700)">48px</span><span style="font-size:9px;color:var(--d600)">Nav / header</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <svg width="64" height="64" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <span style="font-size:10px;color:var(--d700)">64px</span><span style="font-size:9px;color:var(--d600)">App icon</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <svg width="96" height="96" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <span style="font-size:10px;color:var(--d700)">96px</span><span style="font-size:9px;color:var(--d600)">Store icon</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <svg width="120" height="120" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+        <span style="font-size:10px;color:var(--d700)">120px</span><span style="font-size:9px;color:var(--d600)">Social profile</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ COLOUR ════════════════════════════════════════ -->
+<section class="sect" id="colour">
+<div class="page">
+  <div class="sect-label">02 — Colour</div>
+  <h2 class="sect-title">3-Primary Palette</h2>
+  <p class="sect-sub">Three brand primaries — Vermillion, Void, Champagne — each with a full variant scale. Semantic colours for system states. Nothing else.</p>
+
+  <div class="pal-hero">
+    <div class="ps" style="background:#E84432;flex:2.5">
+      <div class="ps-label"><div class="ps-n">Vermillion</div><div class="ps-h">#E84432 · Primary</div></div>
+    </div>
+    <div class="ps" style="background:#FF6B58">
+      <div class="ps-label"><div class="ps-n">Verm Light</div><div class="ps-h">#FF6B58</div></div>
+    </div>
+    <div class="ps" style="background:#C73320">
+      <div class="ps-label"><div class="ps-n">Verm Dark</div><div class="ps-h">#C73320</div></div>
+    </div>
+    <div class="ps" style="background:#0D0C10;flex:2.5;border-left:1px solid rgba(255,255,255,.05)">
+      <div class="ps-label"><div class="ps-n">Void</div><div class="ps-h">#0D0C10 · Base</div></div>
+    </div>
+    <div class="ps" style="background:#252330">
+      <div class="ps-label"><div class="ps-n">D300</div><div class="ps-h">#252330</div></div>
+    </div>
+    <div class="ps" style="background:#FDFCFB;flex:2;border-left:1px solid rgba(0,0,0,.06)">
+      <div class="ps-label" style="background:linear-gradient(transparent,rgba(0,0,0,.2))"><div class="ps-n" style="color:#0D0C10">Champagne</div><div class="ps-h" style="color:#0D0C10">#FDFCFB · Light base</div></div>
+    </div>
+  </div>
+
+  <div class="pal-cards">
+    <div class="pc">
+      <div class="pc-sw" style="background:linear-gradient(150deg,#E84432,#FF6B58)"></div>
+      <div class="pc-body">
+        <div class="pc-name">Vermillion</div>
+        <div class="pc-hex">#E84432 · Primary</div>
+        <div class="pc-role">Logo, CTAs, active states, brand moments. No other Nigerian fintech owns this warm-red space.</div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-sw" style="background:linear-gradient(150deg,#0D0C10,#252330)"></div>
+      <div class="pc-body">
+        <div class="pc-name">Void</div>
+        <div class="pc-hex">#0D0C10 · Dark base</div>
+        <div class="pc-role">Dark mode backgrounds, card surfaces. Violet undertone prevents flat coldness.</div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-sw" style="background:linear-gradient(150deg,#FDFCFB,#EDEAE4)"></div>
+      <div class="pc-body" style="background:var(--d200)">
+        <div class="pc-name">Champagne</div>
+        <div class="pc-hex">#FDFCFB · Light base</div>
+        <div class="pc-role">Light mode surfaces. Warmer than sterile white — reads as paper, trustworthy and premium.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Variant scales -->
+  <div class="pal-variants" style="margin-top:32px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--d700);margin-bottom:16px">Vermillion Scale</div>
+    <div class="pv-row">
+      <div class="pv-swatch" style="background:#9E2417"><span class="pv-label" style="color:rgba(255,255,255,.6)">V700 · #9E2417</span></div>
+      <div class="pv-swatch" style="background:#C73320"><span class="pv-label" style="color:rgba(255,255,255,.6)">V600 · #C73320</span></div>
+      <div class="pv-swatch" style="background:#E84432"><span class="pv-label" style="color:rgba(255,255,255,.8)">V500 · Base</span></div>
+      <div class="pv-swatch" style="background:#FF6B58"><span class="pv-label" style="color:rgba(255,255,255,.7)">V400 · #FF6B58</span></div>
+      <div class="pv-swatch" style="background:rgba(232,68,50,.2)"><span class="pv-label" style="color:rgba(255,255,255,.6)">V100 · 20%</span></div>
+      <div class="pv-swatch" style="background:rgba(232,68,50,.08)"><span class="pv-label" style="color:rgba(255,255,255,.5)">V050 · 8%</span></div>
+    </div>
+    <div style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--d700);margin:20px 0 16px">Void Scale</div>
+    <div class="pv-row">
+      <div class="pv-swatch" style="background:#0D0C10"><span class="pv-label" style="color:rgba(255,255,255,.4)">Void · Base</span></div>
+      <div class="pv-swatch" style="background:#141318"><span class="pv-label" style="color:rgba(255,255,255,.4)">D100</span></div>
+      <div class="pv-swatch" style="background:#1C1A22"><span class="pv-label" style="color:rgba(255,255,255,.4)">D200</span></div>
+      <div class="pv-swatch" style="background:#252330"><span class="pv-label" style="color:rgba(255,255,255,.4)">D300</span></div>
+      <div class="pv-swatch" style="background:#2F2C3E"><span class="pv-label" style="color:rgba(255,255,255,.4)">D400</span></div>
+      <div class="pv-swatch" style="background:#3D3A50"><span class="pv-label" style="color:rgba(255,255,255,.4)">D500</span></div>
+      <div class="pv-swatch" style="background:#524F68"><span class="pv-label" style="color:rgba(255,255,255,.5)">D600</span></div>
+      <div class="pv-swatch" style="background:#6E6B84"><span class="pv-label" style="color:rgba(255,255,255,.6)">D700</span></div>
+      <div class="pv-swatch" style="background:#9D97B8"><span class="pv-label" style="color:rgba(255,255,255,.7)">D800</span></div>
+    </div>
+    <div style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--d700);margin:20px 0 16px">Champagne Scale</div>
+    <div class="pv-row">
+      <div class="pv-swatch" style="background:#FDFCFB;border:1px solid rgba(0,0,0,.05)"><span class="pv-label" style="color:rgba(0,0,0,.4)">C000</span></div>
+      <div class="pv-swatch" style="background:#F6F4F0;border:1px solid rgba(0,0,0,.05)"><span class="pv-label" style="color:rgba(0,0,0,.4)">C100</span></div>
+      <div class="pv-swatch" style="background:#EDEAE4;border:1px solid rgba(0,0,0,.06)"><span class="pv-label" style="color:rgba(0,0,0,.35)">C200</span></div>
+      <div class="pv-swatch" style="background:#E0DDD7;border:1px solid rgba(0,0,0,.06)"><span class="pv-label" style="color:rgba(0,0,0,.35)">C300</span></div>
+      <div class="pv-swatch" style="background:#CCC8C0"><span class="pv-label" style="color:rgba(0,0,0,.35)">C400</span></div>
+    </div>
+    <div style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--d700);margin:20px 0 16px">Semantic Colours</div>
+    <div class="pv-row">
+      <div class="pv-swatch" style="background:#12B981"><span class="pv-label" style="color:rgba(0,0,0,.5)">Emerald · Success</span></div>
+      <div class="pv-swatch" style="background:#34D399"><span class="pv-label" style="color:rgba(0,0,0,.5)">Emerald Light</span></div>
+      <div class="pv-swatch" style="background:#F59E0B"><span class="pv-label" style="color:rgba(0,0,0,.5)">Amber · Warning</span></div>
+      <div class="pv-swatch" style="background:#EF4444"><span class="pv-label" style="color:rgba(255,255,255,.7)">Alert · Error</span></div>
+    </div>
+  </div>
+
+  <!-- Usage rules -->
+  <div class="usage-grid" style="margin-top:32px">
+    <div class="ug-card"><div class="ug-head"><div class="ug-dot" style="background:#E84432"></div><div class="ug-title">Use Vermillion for…</div></div><div class="ug-body">Primary CTA buttons · Logo mark · Active nav state · Tier badge (B) · Brand gradient anchor · Loan slider thumb · Score bar (Ajo Consistency)</div></div>
+    <div class="ug-card"><div class="ug-head"><div class="ug-dot" style="background:var(--void);border:1px solid var(--d400)"></div><div class="ug-title">Use Void for…</div></div><div class="ug-body">All dark mode backgrounds · Card surfaces (D200) · Border colours (D400) · Disabled states · Secondary text (D800)</div></div>
+    <div class="ug-card"><div class="ug-head"><div class="ug-dot" style="background:#FDFCFB;border:1px solid rgba(0,0,0,.1)"></div><div class="ug-title">Use Champagne for…</div></div><div class="ug-body">All light mode backgrounds · Light mode cards (white) · Input backgrounds (light) · Print materials · Off-screen brand surfaces</div></div>
+    <div class="ug-card"><div class="ug-head"><div class="ug-dot" style="background:#12B981"></div><div class="ug-title">Semantic rules</div></div><div class="ug-body">Emerald = paid, approved, earned, score up · Amber = pending, due soon, warning · Alert red = error, default, overdue · Never use for decoration</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ══ TYPOGRAPHY ════════════════════════════════════ -->
+<section class="sect" id="type">
+<div class="page">
+  <div class="sect-label">03 — Typography</div>
+  <h2 class="sect-title">Type System</h2>
+  <p class="sect-sub">Manrope for display — geometric, warm, wide tracking. Space Grotesk for interface — precise and contemporary. Both are legible at small sizes in Yoruba diacritics.</p>
+
+  <div class="ty-table">
+    <div class="ty-row">
+      <div class="ty-meta">Manrope 800<br>Display / Hero<br>−4px tracking</div>
+      <div style="font-family:var(--font-d);font-size:54px;font-weight:800;letter-spacing:-4px;line-height:.95">Credit for <span style="color:var(--v500)">everyone.</span></div>
+      <div class="ty-chip">D1 — Hero</div>
+    </div>
+    <div class="ty-row">
+      <div class="ty-meta">Manrope 800<br>H1 / Screen<br>34px · −2px</div>
+      <div style="font-family:var(--font-d);font-size:34px;font-weight:800;letter-spacing:-2px">₦150,000 approved. Ready <span style="color:var(--go)">now.</span></div>
+      <div class="ty-chip">H1 — Title</div>
+    </div>
+    <div class="ty-row">
+      <div class="ty-meta">Manrope 700<br>H2 / Section<br>24px · −1px</div>
+      <div style="font-family:var(--font-d);font-size:24px;font-weight:700;letter-spacing:-1px">Market Women Ikeja · Ajo Cycle 7 of 12</div>
+      <div class="ty-chip">H2 — Section</div>
+    </div>
+    <div class="ty-row">
+      <div class="ty-meta">Manrope 700<br>H3 / Card<br>18px · −.5px</div>
+      <div style="font-family:var(--font-d);font-size:18px;font-weight:700;letter-spacing:-.5px">Score factors · Collateral requirements</div>
+      <div class="ty-chip">H3 — Card</div>
+    </div>
+    <div class="ty-row">
+      <div class="ty-meta">Space Grotesk 400<br>Body<br>15px / 1.75</div>
+      <div style="font-size:15px;line-height:1.75;color:var(--d800);max-width:520px">Your repayment was received on time. Your credit score increased 12 points. You are one repayment away from unlocking Tier A — our best rate, no guarantor required.</div>
+      <div class="ty-chip">Body</div>
+    </div>
+    <div class="ty-row">
+      <div class="ty-meta">Space Grotesk 500<br>UI / Label<br>12px · 700</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:12px;font-weight:700;letter-spacing:-.2px">Monthly repayment — ₦41,250</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--d800)">Loan amount · Naira</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--v500)">Your tier</div>
+      </div>
+      <div class="ty-chip">Labels</div>
+    </div>
+    <div class="ty-row" style="border-bottom:none">
+      <div class="ty-meta">Manrope 800<br>Figures<br>Tabular nums</div>
+      <div style="display:flex;gap:24px;align-items:baseline;flex-wrap:wrap">
+        <span style="font-family:var(--font-d);font-size:64px;font-weight:800;letter-spacing:-4px;color:var(--v500)">₦4M</span>
+        <span style="font-family:var(--font-d);font-size:44px;font-weight:800;letter-spacing:-2.5px">742</span>
+        <span style="font-family:var(--font-d);font-size:32px;font-weight:800;letter-spacing:-1.5px;color:var(--go)">+120</span>
+        <span style="font-family:var(--font-d);font-size:24px;font-weight:800;letter-spacing:-1px;color:var(--wa)">8.5%</span>
+      </div>
+      <div class="ty-chip">Metrics</div>
+    </div>
+  </div>
+
+  <!-- Type specimen -->
+  <div class="type-scale-demo">
+    <div style="font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--v500);margin-bottom:24px">Live specimen · Manrope + Space Grotesk</div>
+    <div style="font-family:var(--font-d);font-size:clamp(40px,6vw,80px);font-weight:800;letter-spacing:-4px;line-height:.95;margin-bottom:20px">
+      Rise with<br>every<br><span style="color:var(--v500)">payment.</span>
+    </div>
+    <div style="font-size:16px;color:var(--d800);line-height:1.8;max-width:500px;margin-bottom:28px">Wrise is Nigeria's community-first P2P lending platform. Borrow with your Ajo group as collateral. Lend to earn. Build credit that actually works.</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn btn-fill btn-md">Start Borrowing</button>
+      <button class="btn btn-outline btn-md">Learn how it works</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ SPACING & SHAPE ═══════════════════════════════ -->
+<section class="sect" id="space">
+<div class="page">
+  <div class="sect-label">04 — Spacing & Shape</div>
+  <h2 class="sect-title">Space & Radius System</h2>
+  <p class="sect-sub">4px base grid. Every spacing token is a multiple of 4. Radius scale from sharp (4px) to fully rounded (pill). Consistent application across all surfaces.</p>
+
+  <!-- Spacing -->
+  <div style="background:var(--d200);border:1px solid rgba(255,255,255,.04);border-radius:var(--r-2xl);padding:36px;margin-top:44px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:24px">Spacing Scale — 4px base</div>
+    <div class="flex-col" style="gap:8px">
+      <div class="sp-row"><span class="sp-token">--sp-1</span><div class="sp-bar" style="width:4px;background:var(--v500)"></div><span class="sp-px">4px</span><span class="sp-use">Icon inner gap, minimal separation</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-2</span><div class="sp-bar" style="width:8px;background:var(--v500)"></div><span class="sp-px">8px</span><span class="sp-use">Icon gap, tight chip padding</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-3</span><div class="sp-bar" style="width:12px;background:var(--v500)"></div><span class="sp-px">12px</span><span class="sp-use">Badge padding, small chip</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-4</span><div class="sp-bar" style="width:16px;background:var(--v500)"></div><span class="sp-px">16px</span><span class="sp-use">List item padding, button sm</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-5</span><div class="sp-bar" style="width:20px;background:var(--v400)"></div><span class="sp-px">20px</span><span class="sp-use">Card inner padding sm</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-6</span><div class="sp-bar" style="width:24px;background:var(--v400)"></div><span class="sp-px">24px</span><span class="sp-use">Section gap, card padding</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-8</span><div class="sp-bar" style="width:32px;background:var(--v400)"></div><span class="sp-px">32px</span><span class="sp-use">Card padding default, modal gap</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-10</span><div class="sp-bar" style="width:40px;background:var(--v600)"></div><span class="sp-px">40px</span><span class="sp-use">Page horizontal padding mobile</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-12</span><div class="sp-bar" style="width:48px;background:var(--v600)"></div><span class="sp-px">48px</span><span class="sp-use">Section bottom margin, hero gap</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-16</span><div class="sp-bar" style="width:64px;background:var(--v700)"></div><span class="sp-px">64px</span><span class="sp-use">Page padding desktop</span></div>
+      <div class="sp-row"><span class="sp-token">--sp-24</span><div class="sp-bar" style="width:96px;background:var(--v700)"></div><span class="sp-px">96px</span><span class="sp-use">Full section vertical padding</span></div>
+    </div>
+  </div>
+
+  <!-- Radius -->
+  <div style="background:var(--d200);border:1px solid rgba(255,255,255,.04);border-radius:var(--r-2xl);padding:36px;margin-top:16px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:24px">Radius Scale</div>
+    <div class="flex-row" style="align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <div class="rr"><div class="rr-box" style="width:56px;height:56px;border-radius:4px"></div><span class="rr-lbl">r-xs · 4px<br>Input field</span></div>
+      <div class="rr"><div class="rr-box" style="width:64px;height:64px;border-radius:8px"></div><span class="rr-lbl">r-s · 8px<br>Check / tag</span></div>
+      <div class="rr"><div class="rr-box" style="width:72px;height:72px;border-radius:14px"></div><span class="rr-lbl">r-m · 14px<br>Button / input</span></div>
+      <div class="rr"><div class="rr-box" style="width:80px;height:80px;border-radius:20px"></div><span class="rr-lbl">r-l · 20px<br>Card sm</span></div>
+      <div class="rr"><div class="rr-box" style="width:88px;height:88px;border-radius:28px"></div><span class="rr-lbl">r-xl · 28px<br>Card default</span></div>
+      <div class="rr"><div class="rr-box" style="width:96px;height:96px;border-radius:40px"></div><span class="rr-lbl">r-2xl · 40px<br>Panel / sheet</span></div>
+      <div class="rr"><div class="rr-box" style="width:64px;height:36px;border-radius:100px"></div><span class="rr-lbl">r-pill<br>Badge / chip</span></div>
+    </div>
+  </div>
+
+  <!-- Alignment & Layout -->
+  <div style="background:var(--d200);border:1px solid rgba(255,255,255,.04);border-radius:var(--r-2xl);padding:36px;margin-top:16px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:20px">Layout & Alignment</div>
+    <div class="g2" style="gap:24px">
+      <div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px">Page max-width: 1240px</div>
+        <div style="font-size:13px;color:var(--d800);line-height:1.7">Horizontal padding: 44px desktop · 20px mobile<br>Column gap: 24px standard · 16px tight<br>Grid: 12-column · 4-column mobile</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px">Alignment rules</div>
+        <div style="font-size:13px;color:var(--d800);line-height:1.7">Left-align all body text<br>Centre-align only CTAs and headlines in hero<br>Right-align numbers and values in lists<br>Icons always vertically centred to type</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ COMPONENTS ════════════════════════════════════ -->
+<section class="sect" id="components">
+<div class="page">
+  <div class="sect-label">05 — UI Components</div>
+  <h2 class="sect-title">Component Library</h2>
+  <p class="sect-sub">Every component built on the same token foundation. Hover to see interactive states. All components have dark and light mode variants.</p>
+
+  <!-- BUTTONS -->
+  <div class="card card-p" style="margin-top:44px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:24px">Buttons</div>
+    <!-- By variant -->
+    <div class="flex-row" style="margin-bottom:20px;flex-wrap:wrap">
+      <button class="btn btn-fill btn-md">Primary Fill</button>
+      <button class="btn btn-outline btn-md">Outline</button>
+      <button class="btn btn-ghost btn-md">Ghost</button>
+      <button class="btn btn-surface btn-md">Surface</button>
+      <button class="btn btn-success btn-md">Success</button>
+      <button class="btn btn-danger btn-md">Danger</button>
+    </div>
+    <!-- By size -->
+    <div class="flex-row" style="margin-bottom:20px;align-items:center;flex-wrap:wrap">
+      <button class="btn btn-fill btn-xs">XSmall</button>
+      <button class="btn btn-fill btn-sm">Small</button>
+      <button class="btn btn-fill btn-md">Medium</button>
+      <button class="btn btn-fill btn-lg">Large</button>
+      <button class="btn btn-fill btn-xl">XLarge</button>
+    </div>
+    <!-- Pill + icon + full -->
+    <div class="flex-col" style="gap:10px">
+      <div class="flex-row" style="flex-wrap:wrap">
+        <button class="btn btn-fill btn-md btn-pill">Pill Button</button>
+        <button class="btn btn-outline btn-md btn-pill">Pill Outline</button>
+        <button class="btn btn-fill btn-md btn-icon">⚡</button>
+        <button class="btn btn-surface btn-md btn-icon" style="border-radius:50%">🏠</button>
+        <div style="display:flex;align-items:center;gap:8px;background:var(--v100);border:1px solid rgba(232,68,50,.2);padding:7px 16px;border-radius:var(--r-pill)">
+          <span class="anim-spin" style="display:inline-block;width:14px;height:14px;border:2px solid rgba(232,68,50,.3);border-top-color:var(--v500);border-radius:50%"></span>
+          <span style="font-size:13px;font-weight:700;color:var(--v400)">Processing…</span>
+        </div>
+      </div>
+      <button class="btn btn-fill btn-md btn-full">Full Width CTA — Continue to Review →</button>
+    </div>
+  </div>
+
+  <!-- BADGES -->
+  <div class="card card-p" style="margin-top:16px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:20px">Badges & Chips</div>
+    <div class="flex-row" style="flex-wrap:wrap;gap:10px;margin-bottom:16px">
+      <span class="badge badge-verm">Vermillion</span>
+      <span class="badge badge-go">Paid</span>
+      <span class="badge badge-wa">Pending</span>
+      <span class="badge badge-er">Overdue</span>
+      <span class="badge badge-neut">Inactive</span>
+      <span class="badge badge-verm badge-dot">Active Loan</span>
+      <span class="badge badge-go badge-dot">Score Rising</span>
+    </div>
+    <div class="flex-row" style="flex-wrap:wrap;gap:10px">
+      <span class="tier-a">TIER A</span>
+      <span class="tier-b">TIER B</span>
+      <span class="tier-c">TIER C</span>
+      <div style="display:flex;align-items:center;gap:6px;background:var(--d300);border:1px solid var(--d400);border-radius:var(--r-pill);padding:5px 12px;font-size:11px;font-weight:700">
+        <span style="color:var(--wa)">●</span> 742 pts
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;background:var(--go-p);border:1px solid rgba(18,185,129,.2);border-radius:var(--r-pill);padding:5px 12px;font-size:11px;font-weight:700;color:var(--go)">
+        +12 ↑ this week
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUTS -->
+  <div class="card card-p" style="margin-top:16px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:24px">Form Inputs</div>
+    <div class="g2" style="gap:20px">
+      <div class="field">
+        <label class="field-label">Full Name</label>
+        <input class="field-input" placeholder="Amara Okafor" type="text">
+        <span class="field-hint">As it appears on your BVN</span>
+      </div>
+      <div class="field">
+        <label class="field-label">Phone Number</label>
+        <div class="input-group">
+          <span class="input-icon">📱</span>
+          <input class="field-input" placeholder="+234 801 234 5678" type="tel">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">Amount — Error State</label>
+        <div class="input-group">
+          <span class="input-icon">₦</span>
+          <input class="field-input err" value="5,000" type="text">
+          <span class="input-suffix">NGN</span>
+        </div>
+        <span class="field-err">Minimum loan amount is ₦20,000</span>
+      </div>
+      <div class="field">
+        <label class="field-label">Duration — Success State</label>
+        <select class="field-select">
+          <option>6 months</option>
+          <option>3 months</option>
+          <option>12 months</option>
+        </select>
+        <span class="field-hint" style="color:var(--go)">✓ Rate locked at 8.5% p.a.</span>
+      </div>
+    </div>
+    <!-- Amount input -->
+    <div style="margin-top:20px">
+      <div class="field-label" style="margin-bottom:8px">Loan Amount</div>
+      <div class="amount-input-wrap">
+        <div class="amount-prefix">₦</div>
+        <div class="amount-val" style="font-family:var(--font-d)">225,000</div>
+      </div>
+    </div>
+    <!-- Slider -->
+    <div style="margin-top:20px">
+      <div class="slider-wrap">
+        <div class="field-label" style="margin-bottom:4px">Adjust amount</div>
+        <div class="slider-track">
+          <div class="slider-fill" style="width:48%"></div>
+          <div class="slider-thumb" style="left:calc(48% - 9px)"></div>
+        </div>
+        <div class="slider-labels"><span>₦20,000</span><span>₦500,000</span></div>
+      </div>
+    </div>
+    <!-- Toggles & checks -->
+    <div class="flex-row" style="margin-top:20px;flex-wrap:wrap;gap:20px">
+      <div class="toggle-wrap">
+        <div class="toggle-track on"><div class="toggle-thumb"></div></div>
+        <span class="toggle-label">Email notifications</span>
+      </div>
+      <div class="toggle-wrap">
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        <span class="toggle-label">SMS alerts</span>
+      </div>
+      <div class="check-wrap"><div class="check-box checked">✓</div><span class="check-label">I agree to the loan terms</span></div>
+      <div class="check-wrap"><div class="check-box"></div><span class="check-label">Add BVN mandate (−0.5%)</span></div>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="card card-p" style="margin-top:16px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:24px">Cards</div>
+    <div class="g4" style="gap:12px;margin-bottom:16px">
+      <div class="stat-card">
+        <div class="sc-icon" style="background:var(--v100)">💸</div>
+        <div class="sc-val" style="color:var(--v400)">₦4M</div>
+        <div class="sc-lbl">Maximum credit</div>
+        <div class="sc-delta up">↑ +₦500K this month</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-icon" style="background:var(--go-p)">📈</div>
+        <div class="sc-val" style="color:var(--go)">24%</div>
+        <div class="sc-lbl">Monthly return</div>
+        <div class="sc-delta up">↑ Above average</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-icon" style="background:var(--wa-p)">⏱</div>
+        <div class="sc-val" style="color:var(--wa)">48h</div>
+        <div class="sc-lbl">Avg disbursement</div>
+        <div class="sc-delta down">↓ 2h slower today</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-icon" style="background:rgba(255,255,255,.05)">🤝</div>
+        <div class="sc-val">742</div>
+        <div class="sc-lbl">Credit score</div>
+        <div class="sc-delta up">↑ +12 this week</div>
+      </div>
+    </div>
+    <!-- Balance card -->
+    <div class="balance-card" style="max-width:400px">
+      <div class="bc-label">WALLET BALANCE</div>
+      <div class="bc-amount">₦247,500</div>
+      <div class="bc-row">
+        <div class="bc-chip"><div class="bc-chip-l">BORROWED</div><div class="bc-chip-v">₦150K</div></div>
+        <div class="bc-chip"><div class="bc-chip-l">EARNED</div><div class="bc-chip-v g">+₦18.2K</div></div>
+        <div class="bc-chip"><div class="bc-chip-l">SCORE</div><div class="bc-chip-v r">742</div></div>
+      </div>
+    </div>
+    <!-- Loan card + transactions -->
+    <div class="g2" style="margin-top:16px">
+      <div class="loan-card">
+        <div class="lc-head">
+          <div>
+            <div class="lc-title">Market Women Ikeja Group</div>
+            <div style="font-size:12px;color:var(--d800);margin-top:2px">6 months · 8.5% p.a.</div>
+          </div>
+          <span class="tier-b">TIER B</span>
+        </div>
+        <div class="lc-amt">₦150,000</div>
+        <div class="lc-progress"><div class="lc-bar" style="width:50%"></div></div>
+        <div class="lc-meta"><span>3 of 6 paid</span><span style="color:var(--v400)">₦75K remaining</span></div>
+      </div>
+      <div style="background:var(--d200);border:1px solid rgba(255,255,255,.04);border-radius:var(--r-xl);padding:20px">
+        <div style="font-family:var(--font-d);font-size:14px;font-weight:700;margin-bottom:4px">Transactions</div>
+        <div class="tx-item"><div class="tx-icon" style="background:var(--go-p)">📥</div><div class="tx-info"><div class="tx-name">Loan Disbursed</div><div class="tx-date">Today 9:14 AM</div></div><div class="tx-amount cr">+₦150K</div></div>
+        <div class="tx-item"><div class="tx-icon" style="background:rgba(255,255,255,.04)">🤝</div><div class="tx-info"><div class="tx-name">Ajo Contribution</div><div class="tx-date">Yesterday</div></div><div class="tx-amount">−₦20K</div></div>
+        <div class="tx-item"><div class="tx-icon" style="background:var(--v100)">💰</div><div class="tx-info"><div class="tx-name">Lending Return</div><div class="tx-date">Mon 9 Mar</div></div><div class="tx-amount cr">+₦18.2K</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="card card-p" style="margin-top:16px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:20px">Notifications & Toasts</div>
+    <div class="flex-col">
+      <div class="toast success"><div class="toast-icon" style="background:var(--go-p)">✅</div><div class="toast-body"><div class="toast-title">Payment confirmed</div><div class="toast-msg">₦25,000 received · Loan 3 of 6 complete</div></div><div class="toast-close">×</div></div>
+      <div class="toast error"><div class="toast-icon" style="background:var(--er-p)">⚠️</div><div class="toast-body"><div class="toast-title">Repayment overdue</div><div class="toast-msg">₦41,250 due 3 days ago. Contact support.</div></div><div class="toast-close">×</div></div>
+      <div class="toast warn"><div class="toast-icon" style="background:var(--wa-p)">🔔</div><div class="toast-body"><div class="toast-title">Due in 3 days</div><div class="toast-msg">₦41,250 repayment coming up on 16 Mar</div></div><div class="toast-close">×</div></div>
+      <div class="toast info"><div class="toast-icon" style="background:var(--v100)">⭐</div><div class="toast-body"><div class="toast-title">Score improved!</div><div class="toast-msg">+12 points — you're 8 points from Tier A</div></div><div class="toast-close">×</div></div>
+    </div>
+  </div>
+
+  <!-- COLLATERAL + LISTS -->
+  <div class="g2" style="gap:16px;margin-top:16px">
+    <div class="card card-p">
+      <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:20px">Collateral Checklist</div>
+      <div class="coll-item"><div class="coll-check on">✓</div><div><div class="coll-text">Savings Lock — ₦56,250</div><div class="coll-detail">25% of loan amount</div></div></div>
+      <div class="coll-item"><div class="coll-check on">✓</div><div><div class="coll-text">Joint Liability Guarantor</div><div class="coll-detail">Emeka Nwosu · BVN verified</div></div></div>
+      <div class="coll-item" style="border:none"><div class="coll-check"></div><div><div class="coll-text" style="color:var(--d800)">BVN Mandate (optional)</div><div class="coll-detail">Adds −0.5% to rate</div></div></div>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.05)">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--d800)"><span>Rate with collateral:</span><span style="color:var(--go);font-weight:700">8.5% p.a.</span></div>
+      </div>
+    </div>
+    <div class="card card-p">
+      <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:16px">List Items</div>
+      <div class="list-item"><div class="li-icon" style="background:var(--v100)">💸</div><div class="li-content"><div class="li-title">Apply for Loan</div><div class="li-sub">From ₦20K to ₦4M</div></div><div class="li-value" style="color:var(--v400)">₦225K</div><div class="li-chevron">›</div></div>
+      <div class="list-item"><div class="li-icon" style="background:var(--go-p)">📈</div><div class="li-content"><div class="li-title">Lend Money</div><div class="li-sub">8–12% monthly return</div></div><div class="li-value" style="color:var(--go)">Active</div><div class="li-chevron">›</div></div>
+      <div class="list-item" style="border:none"><div class="li-icon" style="background:rgba(255,255,255,.05)">🤝</div><div class="li-content"><div class="li-title">Ajo Group</div><div class="li-sub">Market Women Ikeja</div></div><div class="li-value">7 of 12</div><div class="li-chevron">›</div></div>
+    </div>
+  </div>
+
+  <!-- LOADERS & PROGRESS -->
+  <div class="card card-p" style="margin-top:16px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:24px">Progress & Loaders</div>
+    <div class="flex-col" style="gap:16px">
+      <div><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px"><span>Repayment progress</span><span style="color:var(--v400)">50%</span></div><div class="progress-bar"><div class="pb-fill v" style="width:50%"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px"><span>Credit score</span><span style="color:var(--go)">87%</span></div><div class="progress-bar"><div class="pb-fill g" style="width:87%"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px"><span>Ajo pot progress</span><span>62%</span></div><div class="progress-bar"><div class="pb-fill" style="width:62%;background:linear-gradient(90deg,#2F2C3E,#6E6B84)"></div></div></div>
+    </div>
+    <div class="flex-row" style="margin-top:24px;flex-wrap:wrap">
+      <div class="spinner"></div>
+      <div class="spinner spinner-lg"></div>
+      <div style="display:flex;gap:16px;align-items:center">
+        <div class="skel" style="width:120px;height:14px"></div>
+        <div class="skel" style="width:80px;height:14px"></div>
+        <div class="skel" style="width:160px;height:14px"></div>
+      </div>
+    </div>
+    <div class="flex-row" style="margin-top:16px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="skel" style="width:200px;height:20px;border-radius:var(--r-m)"></div>
+        <div class="skel" style="width:280px;height:12px"></div>
+        <div class="skel" style="width:220px;height:12px"></div>
+      </div>
+      <div class="skel" style="width:80px;height:80px;border-radius:var(--r-l)"></div>
+    </div>
+  </div>
+
+  <!-- AVATARS + BOTTOM NAV -->
+  <div class="g2" style="gap:16px;margin-top:16px">
+    <div class="card card-p">
+      <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:20px">Avatars</div>
+      <div class="flex-row" style="margin-bottom:16px">
+        <div class="avatar" style="background:var(--v500)">AO</div>
+        <div class="avatar" style="background:var(--go);width:44px;height:44px;font-size:15px">EM</div>
+        <div class="avatar" style="background:var(--d400);width:52px;height:52px;font-size:17px">NK</div>
+        <div class="avatar" style="background:var(--wa);width:36px;height:36px;font-size:12px">FS</div>
+      </div>
+      <div style="font-size:12px;color:var(--d800);margin-bottom:10px;font-weight:600">Avatar Stack (Ajo members)</div>
+      <div class="avatar-stack">
+        <div class="avatar" style="background:var(--v500)">AO</div>
+        <div class="avatar" style="background:var(--go)">EM</div>
+        <div class="avatar" style="background:var(--d400)">NK</div>
+        <div class="avatar" style="background:var(--wa)">FS</div>
+        <div class="avatar" style="background:var(--d500);font-size:11px">+8</div>
+      </div>
+    </div>
+    <div class="card card-p">
+      <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:20px">Bottom Navigation</div>
+      <div class="bottom-nav" style="border-radius:var(--r-xl)">
+        <div class="bn-tab active"><div class="bn-icon">🏠</div><div class="bn-label">Home</div><div class="bn-pip"></div></div>
+        <div class="bn-tab"><div class="bn-icon">💸</div><div class="bn-label">Borrow</div></div>
+        <div class="bn-tab"><div class="bn-icon">🤝</div><div class="bn-label">Ajo</div></div>
+        <div class="bn-tab"><div class="bn-icon">⭐</div><div class="bn-label">Score</div></div>
+        <div class="bn-tab"><div class="bn-icon">👤</div><div class="bn-label">Me</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL + SHEET previews -->
+  <div class="g2" style="gap:16px;margin-top:16px">
+    <div class="card card-p">
+      <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:20px">Modal (Confirm)</div>
+      <div class="modal-box" style="position:relative;animation:none;width:auto;padding:28px">
+        <div class="modal-title">Confirm Loan</div>
+        <div class="modal-body">You are borrowing <strong>₦225,000</strong> for <strong>6 months</strong> at <strong style="color:var(--go)">8.5% p.a.</strong> Monthly repayment: ₦41,250. Savings Lock activated.</div>
+        <div class="modal-actions">
+          <button class="btn btn-surface btn-sm">Cancel</button>
+          <button class="btn btn-fill btn-sm">Confirm ₦225K</button>
+        </div>
+      </div>
+    </div>
+    <div class="card card-p">
+      <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:20px">Bottom Sheet</div>
+      <div class="sheet" style="animation:none;border-radius:var(--r-2xl)">
+        <div class="sheet-handle"></div>
+        <div style="font-family:var(--font-d);font-size:18px;font-weight:800;letter-spacing:-.5px;margin-bottom:12px">Schedule Repayment</div>
+        <div style="font-size:13px;color:var(--d800);line-height:1.7;margin-bottom:20px">Choose a date for your next ₦41,250 payment. Auto-debit is available from your wallet balance.</div>
+        <div class="flex-row">
+          <button class="btn btn-surface btn-sm">Manual Pay</button>
+          <button class="btn btn-fill btn-sm">Set Auto-debit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ MOTION ════════════════════════════════════════ -->
+<section class="sect" id="motion">
+<div class="page">
+  <div class="sect-label">06 — Motion</div>
+  <h2 class="sect-title">Motion Principles</h2>
+  <p class="sect-sub">Four motion categories. Each has a clear purpose and is used only where it adds meaning. Hover each demo to trigger the animation.</p>
+
+  <div class="g4" style="margin-top:44px">
+    <div class="motion-demo" style="--demo-anim:float 1s ease-in-out infinite">
+      <div class="md-target" style="animation:float 3s ease-in-out infinite">🏦</div>
+      <div class="md-name">Breathe</div>
+      <div class="md-desc">Float, gentle idle. Used on hero logo and empty states. Signals "alive" without demanding attention.</div>
+    </div>
+    <div class="motion-demo" style="--demo-anim:scaleIn .5s cubic-bezier(.4,0,.2,1) both">
+      <div class="md-target">✅</div>
+      <div class="md-name">Grow</div>
+      <div class="md-desc">Scale-in on success events. Score bars growing. Numbers counting up. Feels like earning a reward.</div>
+    </div>
+    <div class="motion-demo">
+      <div class="md-target" style="animation:spin .8s linear infinite">⚙️</div>
+      <div class="md-name">Process</div>
+      <div class="md-desc">Spin, shimmer, pulse. Approval processing, data loading, BVN verification. Never used decoratively.</div>
+    </div>
+    <div class="motion-demo" style="--demo-anim:slideUp .4s cubic-bezier(0,0,.2,1) both">
+      <div class="md-target">💬</div>
+      <div class="md-name">Arrive</div>
+      <div class="md-desc">Slide-up entry for modals, toasts, and sheets. Fade-in for page transitions. Quick and purposeful.</div>
+    </div>
+  </div>
+
+  <!-- Timing & easing -->
+  <div class="card card-p" style="margin-top:16px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--d700);margin-bottom:20px">Timing & Easing</div>
+    <div class="g2" style="gap:20px">
+      <div class="flex-col" style="gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+          <div><div style="font-size:13px;font-weight:700">--dur-s · 120ms</div><div style="font-size:11px;color:var(--d700);margin-top:2px">Micro: hover, focus, toggle</div></div>
+          <button class="btn btn-fill btn-xs" style="font-family:monospace">hover me</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+          <div><div style="font-size:13px;font-weight:700">--dur-m · 200ms</div><div style="font-size:11px;color:var(--d700);margin-top:2px">Standard: reveal, dismiss, state change</div></div>
+          <span class="badge badge-verm">Standard</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+          <div><div style="font-size:13px;font-weight:700">--dur-l · 300ms</div><div style="font-size:11px;color:var(--d700);margin-top:2px">Enter: modals, sheets, toasts</div></div>
+          <span class="badge badge-go">Moderate</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0">
+          <div><div style="font-size:13px;font-weight:700">--dur-xl · 500ms</div><div style="font-size:11px;color:var(--d700);margin-top:2px">Expressive: score bars, celebrations</div></div>
+          <span class="badge badge-wa">Slow</span>
+        </div>
+      </div>
+      <div class="flex-col" style="gap:12px">
+        <div style="padding:16px;background:var(--d300);border-radius:var(--r-l)">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px">--ease (default)</div>
+          <div style="font-size:11px;color:var(--d700);font-family:monospace">cubic-bezier(.4,0,.2,1)</div>
+          <div style="font-size:11px;color:var(--d800);margin-top:4px">Material ease. All standard transitions.</div>
+        </div>
+        <div style="padding:16px;background:var(--d300);border-radius:var(--r-l)">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px">--ease-o (decelerate)</div>
+          <div style="font-size:11px;color:var(--d700);font-family:monospace">cubic-bezier(0,0,.2,1)</div>
+          <div style="font-size:11px;color:var(--d800);margin-top:4px">Elements entering screen.</div>
+        </div>
+        <div style="padding:16px;background:var(--d300);border-radius:var(--r-l)">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px">--ease-i (accelerate)</div>
+          <div style="font-size:11px;color:var(--d700);font-family:monospace">cubic-bezier(.4,0,1,1)</div>
+          <div style="font-size:11px;color:var(--d800);margin-top:4px">Elements leaving screen.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ SCREENS ═══════════════════════════════════════ -->
+<section class="sect" id="screens">
+<div class="page">
+  <div class="sect-label">07 — App Screens</div>
+  <h2 class="sect-title">Light & Dark Mode</h2>
+  <p class="sect-sub">5 app screens — Home, Borrow, Credit Score, Ajo Groups, and Onboarding — in both dark and light mode. Toggle to compare.</p>
+
+  <div style="display:flex;align-items:center;gap:16px;margin-top:44px;margin-bottom:40px;flex-wrap:wrap">
+    <div class="mode-toggle" id="modeTog">
+      <button class="mt-btn on" id="bdk" onclick="setMode('dk')">🌙 Dark</button>
+      <button class="mt-btn" id="blk" onclick="setMode('lk')">☀️ Light</button>
+    </div>
+    <span style="font-size:13px;color:var(--d700)">Toggle to compare — scroll right for all 5 screens →</span>
+  </div>
+
+  <!-- ─── DARK SCREENS ─── -->
+  <div id="dk-wrap" class="phones-row">
+
+    <!-- DK: ONBOARDING -->
+    <div>
+      <div class="phone-frame" style="position:relative">
+        <div class="phone-bar" style="background:#141318"></div>
+        <div class="screen s-dk" style="background:var(--sbg)">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px 32px;text-align:center">
+            <svg width="72" height="72" viewBox="0 0 40 40" fill="none" class="anim-float" style="margin-bottom:28px">
+              <rect width="40" height="40" rx="11" fill="#E84432"/>
+              <path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/>
+            </svg>
+            <div style="font-family:var(--font-d);font-size:28px;font-weight:800;letter-spacing:-1.5px;color:#fff;margin-bottom:10px">Credit that moves<br>with you.</div>
+            <div style="font-size:13px;color:var(--sf3);line-height:1.65;margin-bottom:28px">Nigeria's first P2P lending platform that counts your Ajo savings as credit.</div>
+            <div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:24px">
+              <div style="display:flex;align-items:center;gap:8px;background:var(--ss2);border-radius:var(--r-m);padding:10px 14px">
+                <span style="color:var(--go);font-size:14px">✓</span><span style="font-size:12px;font-weight:600;color:var(--sf2)">Ajo counts as credit history</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;background:var(--ss2);border-radius:var(--r-m);padding:10px 14px">
+                <span style="color:var(--go);font-size:14px">✓</span><span style="font-size:12px;font-weight:600;color:var(--sf2)">No bank visit, no paper</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;background:var(--ss2);border-radius:var(--r-m);padding:10px 14px">
+                <span style="color:var(--go);font-size:14px">✓</span><span style="font-size:12px;font-weight:600;color:var(--sf2)">Funds in 48 hours</span>
+              </div>
+            </div>
+            <div style="background:var(--v500);color:#fff;border-radius:var(--r-m);padding:14px;width:100%;text-align:center;font-family:var(--font-d);font-weight:800;font-size:13px;margin-bottom:12px">Get Started →</div>
+            <div style="font-size:12px;color:var(--sf4)">Already have an account? <span style="color:var(--v400);font-weight:700">Sign in</span></div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:6px;padding:0 0 24px">
+            <div style="width:24px;height:4px;border-radius:2px;background:var(--v500)"></div>
+            <div style="width:6px;height:4px;border-radius:2px;background:var(--ss3)"></div>
+            <div style="width:6px;height:4px;border-radius:2px;background:var(--ss3)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label"><b>Onboarding</b><span>Dark</span></div>
+    </div>
+
+    <!-- DK: HOME -->
+    <div>
+      <div class="phone-frame" style="position:relative">
+        <div class="phone-bar" style="background:#141318"></div>
+        <div class="screen s-dk" style="background:var(--sbg)">
+          <div class="s-status"></div>
+          <div class="s-hdr"><div><div class="s-greeting">Good morning 👋</div><div class="s-name">Amara Okafor</div></div><div class="s-avatar">AO</div></div>
+          <div class="s-bal">
+            <div class="sbl">WALLET BALANCE</div>
+            <div class="sba">₦247,500</div>
+            <div class="sbc">
+              <div class="sbci"><div class="sbci-l">BORROWED</div><div class="sbci-v">₦150K</div></div>
+              <div class="sbci"><div class="sbci-l">EARNED</div><div class="sbci-v g">+₦18.2K</div></div>
+              <div class="sbci"><div class="sbci-l">SCORE</div><div class="sbci-v r">742</div></div>
+            </div>
+          </div>
+          <div class="s-qa">
+            <div class="s-qi"><div class="s-qb" style="background:var(--v100);border:1px solid rgba(232,68,50,.18)">💸</div><span class="s-ql">Borrow</span></div>
+            <div class="s-qi"><div class="s-qb" style="background:var(--go-p);border:1px solid rgba(18,185,129,.12)">📈</div><span class="s-ql">Lend</span></div>
+            <div class="s-qi"><div class="s-qb" style="background:var(--ss2);border:1px solid var(--sbr)">🤝</div><span class="s-ql">Ajo</span></div>
+            <div class="s-qi"><div class="s-qb" style="background:var(--ss2);border:1px solid var(--sbr)">⭐</div><span class="s-ql">Score</span></div>
+          </div>
+          <div class="s-nudge"><div class="sn-dot"></div><div class="sn-txt"><b>Next: ₦25,000</b> — 8 days<br><span style="color:var(--sf4);font-size:10px">3 of 6 paid</span></div><span style="color:var(--sf4)">›</span></div>
+          <div class="s-tx-hd"><span class="s-tx-tl">Transactions</span><span class="s-tx-sl">See all</span></div>
+          <div class="s-tx-i"><div class="s-tx-ic" style="background:var(--go-p)">📥</div><div style="flex:1"><div class="s-tx-n">Loan Disbursed</div><div class="s-tx-d">Today 9:14 AM</div></div><div class="s-tx-v pos">+₦150K</div></div>
+          <div class="s-tx-i"><div class="s-tx-ic" style="background:var(--ss2)">🤝</div><div style="flex:1"><div class="s-tx-n">Ajo Contribution</div><div class="s-tx-d">Yesterday</div></div><div class="s-tx-v">−₦20K</div></div>
+          <div class="s-tx-i"><div class="s-tx-ic" style="background:var(--v100)">💰</div><div style="flex:1"><div class="s-tx-n">Lending Return</div><div class="s-tx-d">Mon 9 Mar</div></div><div class="s-tx-v pos">+₦18.2K</div></div>
+          <div class="s-bnav">
+            <div class="s-bi"><div class="s-bic">🏠</div><div class="s-blb" style="color:var(--v400)">Home</div><div class="s-bpip"></div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">💸</div><div class="s-blb" style="color:var(--sf4)">Borrow</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">🤝</div><div class="s-blb" style="color:var(--sf4)">Ajo</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">⭐</div><div class="s-blb" style="color:var(--sf4)">Score</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">👤</div><div class="s-blb" style="color:var(--sf4)">Me</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label"><b>Home</b><span>Dark</span></div>
+    </div>
+
+    <!-- DK: BORROW -->
+    <div>
+      <div class="phone-frame" style="position:relative">
+        <div class="phone-bar" style="background:#141318"></div>
+        <div class="screen s-dk" style="background:var(--ss1)">
+          <div class="s-status"></div>
+          <div class="s-bwhd"><div class="s-bkb">←</div><div class="s-bwt">Apply for Loan</div></div>
+          <div class="s-tier"><div><div class="s-tbg">TIER B</div><div class="s-tlm">Up to ₦500,000</div></div><div class="s-tsc">742</div></div>
+          <div class="s-slw">
+            <div class="s-sll">How much do you need?</div>
+            <div class="s-slv">₦225,000</div>
+            <div class="s-sltr"><div class="s-slf"></div><div class="s-slth"></div></div>
+            <div class="s-slr"><span>₦20K</span><span>₦500K</span></div>
+          </div>
+          <div class="s-chips">
+            <div class="s-chip"><div class="s-chl">Duration</div><div class="s-chv" style="color:var(--sf1)">6 mo</div></div>
+            <div class="s-chip"><div class="s-chl">Monthly</div><div class="s-chv" style="color:var(--v400)">₦41,250</div></div>
+            <div class="s-chip"><div class="s-chl">Rate</div><div class="s-chv" style="color:var(--go)">8.5%</div></div>
+          </div>
+          <div class="s-coll">
+            <div class="s-collh">Collateral</div>
+            <div class="s-cr"><div class="s-cc" style="background:var(--go-p);border-color:rgba(18,185,129,.25);color:var(--go)">✓</div><div class="s-ct">Savings Lock — ₦56,250</div></div>
+            <div class="s-cr"><div class="s-cc" style="background:var(--go-p);border-color:rgba(18,185,129,.25);color:var(--go)">✓</div><div class="s-ct">Joint Liability Guarantor</div></div>
+            <div class="s-cr"><div class="s-cc" style="background:var(--ss3);border-color:var(--sbr)"></div><div class="s-ct" style="color:var(--sf4)">BVN Mandate (opt. −0.5%)</div></div>
+          </div>
+          <div class="s-cta">Continue to Review →</div>
+        </div>
+      </div>
+      <div class="phone-label"><b>Borrow</b><span>Dark</span></div>
+    </div>
+
+    <!-- DK: CREDIT SCORE -->
+    <div>
+      <div class="phone-frame" style="position:relative">
+        <div class="phone-bar" style="background:#141318"></div>
+        <div class="screen s-dk" style="background:var(--ss1)">
+          <div class="s-status"></div>
+          <div class="s-cshd">Credit Score</div>
+          <div class="s-cssb">Updated today</div>
+          <div class="s-gauge">
+            <svg width="188" height="104" viewBox="0 0 188 104">
+              <defs><linearGradient id="sgrd" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E84432"/><stop offset="100%" stop-color="#12B981"/></linearGradient></defs>
+              <path d="M 14 101 A 80 80 0 0 1 174 101" fill="none" stroke="#2F2C3E" stroke-width="10" stroke-linecap="round"/>
+              <path d="M 14 101 A 80 80 0 0 1 174 101" fill="none" stroke="url(#sgrd)" stroke-width="10" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="32"/>
+              <circle cx="164" cy="40" r="5" fill="#12B981"/>
+            </svg>
+            <div style="margin-top:-12px;text-align:center">
+              <div class="s-gnum">742</div>
+              <div class="s-glbl">Credit Score</div>
+            </div>
+            <div class="s-gt">TIER B · VERIFIED</div>
+          </div>
+          <div class="s-sff">
+            <div class="s-sfh">Score Factors</div>
+            <div class="s-sfi"><div class="s-sfic" style="background:var(--go-p)">✅</div><div class="s-sfm"><div class="s-sfn">Repayment History</div><div class="s-sfb"><div class="s-sfbi" style="width:92%;background:var(--go)"></div></div></div><div class="s-sfp" style="color:var(--go)">92%</div></div>
+            <div class="s-sfi"><div class="s-sfic" style="background:var(--v100)">🤝</div><div class="s-sfm"><div class="s-sfn">Ajo Consistency</div><div class="s-sfb"><div class="s-sfbi" style="width:78%;background:var(--v500)"></div></div></div><div class="s-sfp" style="color:var(--v400)">78%</div></div>
+            <div class="s-sfi"><div class="s-sfic" style="background:var(--ss2)">💼</div><div class="s-sfm"><div class="s-sfn">Income Stability</div><div class="s-sfb"><div class="s-sfbi" style="width:65%;background:var(--d500)"></div></div></div><div class="s-sfp" style="color:var(--sf4)">65%</div></div>
+          </div>
+          <div class="s-unlock"><span style="font-size:20px">🏆</span><div class="s-ult"><strong style="color:var(--v400)">8 points</strong> to Tier A — best rate, no guarantor.</div><div class="s-ulb">How?</div></div>
+          <div class="s-bnav">
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">🏠</div><div class="s-blb" style="color:var(--sf4)">Home</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">💸</div><div class="s-blb" style="color:var(--sf4)">Borrow</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">🤝</div><div class="s-blb" style="color:var(--sf4)">Ajo</div></div>
+            <div class="s-bi"><div class="s-bic">⭐</div><div class="s-blb" style="color:var(--v400)">Score</div><div class="s-bpip"></div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">👤</div><div class="s-blb" style="color:var(--sf4)">Me</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label"><b>Credit Score</b><span>Dark</span></div>
+    </div>
+
+    <!-- DK: AJO -->
+    <div>
+      <div class="phone-frame" style="position:relative">
+        <div class="phone-bar" style="background:#141318"></div>
+        <div class="screen s-dk" style="background:var(--ss1)">
+          <div class="s-status"></div>
+          <div class="s-ajohd">Ajo Groups</div>
+          <div class="s-ajo-card">
+            <div class="s-ac-name">Market Women Ikeja</div>
+            <div class="s-ac-mem">12 members · Cycle 7 of 12</div>
+            <div class="s-ac-prog"><div class="s-ac-fill"></div></div>
+            <div class="s-ac-row"><span style="color:var(--sf3);font-size:10px">₦186K of ₦300K</span><span style="color:var(--v400);font-size:10px;font-weight:700">62% funded</span></div>
+            <div style="margin-top:10px;padding:10px;background:var(--v100);border:1px solid rgba(232,68,50,.18);border-radius:var(--r-m);font-size:11px;color:var(--sf2)">
+              <span style="color:var(--v400);font-weight:700">💡 Ajo-backed loan available:</span> borrow up to ₦186K against your pot.
+            </div>
+          </div>
+          <div style="padding:0 14px;font-size:12px;font-weight:700;color:var(--sf1);margin-bottom:8px">My Groups</div>
+          <div class="s-ajo-list">
+            <div class="s-ajo-item">
+              <div class="s-aji-av" style="background:var(--v100);color:var(--v400)">MW</div>
+              <div><div class="s-aji-n">Market Women Ikeja</div><div class="s-aji-s">₦20K/mo · 7 of 12</div></div>
+              <div class="s-aji-v ok">Active</div>
+            </div>
+            <div class="s-ajo-item" style="border:none">
+              <div class="s-aji-av" style="background:var(--go-p);color:var(--go)">TC</div>
+              <div><div class="s-aji-n">Tech Creatives Lagos</div><div class="s-aji-s">₦50K/mo · 2 of 6</div></div>
+              <div class="s-aji-v pend">₦300K</div>
+            </div>
+          </div>
+          <div style="padding:12px 14px 16px">
+            <button class="btn btn-fill btn-md btn-full" style="font-size:12px">+ Create or Join Group</button>
+          </div>
+          <div class="s-bnav">
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">🏠</div><div class="s-blb" style="color:var(--sf4)">Home</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">💸</div><div class="s-blb" style="color:var(--sf4)">Borrow</div></div>
+            <div class="s-bi"><div class="s-bic">🤝</div><div class="s-blb" style="color:var(--v400)">Ajo</div><div class="s-bpip"></div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">⭐</div><div class="s-blb" style="color:var(--sf4)">Score</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.28">👤</div><div class="s-blb" style="color:var(--sf4)">Me</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label"><b>Ajo Groups</b><span>Dark</span></div>
+    </div>
+
+  </div><!-- end dk-wrap -->
+
+  <!-- ─── LIGHT SCREENS ─── -->
+  <div id="lk-wrap" class="phones-row" style="display:none">
+
+    <!-- LK: ONBOARDING -->
+    <div>
+      <div class="phone-frame" style="border-color:rgba(0,0,0,.08);box-shadow:0 28px 64px rgba(0,0,0,.12)">
+        <div class="phone-bar" style="background:#FDFCFB"></div>
+        <div class="screen s-lk" style="background:var(--sbg)">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px 32px;text-align:center">
+            <svg width="72" height="72" viewBox="0 0 40 40" fill="none" class="anim-float" style="margin-bottom:28px">
+              <rect width="40" height="40" rx="11" fill="#E84432"/>
+              <path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/>
+            </svg>
+            <div style="font-family:var(--font-d);font-size:28px;font-weight:800;letter-spacing:-1.5px;color:var(--sf1);margin-bottom:10px">Credit that moves<br>with you.</div>
+            <div style="font-size:13px;color:var(--sf3);line-height:1.65;margin-bottom:28px">Nigeria's first P2P lending platform that counts your Ajo savings as credit.</div>
+            <div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:24px">
+              <div style="display:flex;align-items:center;gap:8px;background:var(--ss2);border-radius:var(--r-m);padding:10px 14px">
+                <span style="color:var(--go);font-size:14px">✓</span><span style="font-size:12px;font-weight:600;color:var(--sf2)">Ajo counts as credit history</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;background:var(--ss2);border-radius:var(--r-m);padding:10px 14px">
+                <span style="color:var(--go);font-size:14px">✓</span><span style="font-size:12px;font-weight:600;color:var(--sf2)">No bank visit, no paper</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;background:var(--ss2);border-radius:var(--r-m);padding:10px 14px">
+                <span style="color:var(--go);font-size:14px">✓</span><span style="font-size:12px;font-weight:600;color:var(--sf2)">Funds in 48 hours</span>
+              </div>
+            </div>
+            <div style="background:var(--v500);color:#fff;border-radius:var(--r-m);padding:14px;width:100%;text-align:center;font-family:var(--font-d);font-weight:800;font-size:13px;margin-bottom:12px">Get Started →</div>
+            <div style="font-size:12px;color:var(--sf4)">Already have an account? <span style="color:var(--v500);font-weight:700">Sign in</span></div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:6px;padding:0 0 24px">
+            <div style="width:24px;height:4px;border-radius:2px;background:var(--v500)"></div>
+            <div style="width:6px;height:4px;border-radius:2px;background:var(--ss3)"></div>
+            <div style="width:6px;height:4px;border-radius:2px;background:var(--ss3)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label"><b>Onboarding</b><span>Light</span></div>
+    </div>
+
+    <!-- LK: HOME -->
+    <div>
+      <div class="phone-frame" style="border-color:rgba(0,0,0,.08);box-shadow:0 28px 64px rgba(0,0,0,.12)">
+        <div class="phone-bar" style="background:#FDFCFB"></div>
+        <div class="screen s-lk" style="background:var(--sbg)">
+          <div class="s-status"></div>
+          <div class="s-hdr"><div><div class="s-greeting">Good morning 👋</div><div class="s-name">Amara Okafor</div></div><div class="s-avatar">AO</div></div>
+          <div class="s-bal">
+            <div class="sbl">WALLET BALANCE</div>
+            <div class="sba">₦247,500</div>
+            <div class="sbc">
+              <div class="sbci"><div class="sbci-l">BORROWED</div><div class="sbci-v">₦150K</div></div>
+              <div class="sbci"><div class="sbci-l">EARNED</div><div class="sbci-v g">+₦18.2K</div></div>
+              <div class="sbci"><div class="sbci-l">SCORE</div><div class="sbci-v r">742</div></div>
+            </div>
+          </div>
+          <div class="s-qa">
+            <div class="s-qi"><div class="s-qb" style="background:rgba(232,68,50,.08);border:1px solid rgba(232,68,50,.14)">💸</div><span class="s-ql">Borrow</span></div>
+            <div class="s-qi"><div class="s-qb" style="background:rgba(18,185,129,.07);border:1px solid rgba(18,185,129,.12)">📈</div><span class="s-ql">Lend</span></div>
+            <div class="s-qi"><div class="s-qb" style="background:var(--ss2);border:1px solid var(--sbr)">🤝</div><span class="s-ql">Ajo</span></div>
+            <div class="s-qi"><div class="s-qb" style="background:var(--ss2);border:1px solid var(--sbr)">⭐</div><span class="s-ql">Score</span></div>
+          </div>
+          <div class="s-nudge" style="background:rgba(18,185,129,.06);border-color:rgba(18,185,129,.18)"><div class="sn-dot"></div><div class="sn-txt"><b>Next: ₦25,000</b> — 8 days<br><span style="color:var(--sf4);font-size:10px">3 of 6 paid</span></div><span style="color:var(--sf4)">›</span></div>
+          <div class="s-tx-hd"><span class="s-tx-tl">Transactions</span><span class="s-tx-sl" style="color:var(--v500)">See all</span></div>
+          <div class="s-tx-i"><div class="s-tx-ic" style="background:rgba(18,185,129,.08)">📥</div><div style="flex:1"><div class="s-tx-n">Loan Disbursed</div><div class="s-tx-d">Today 9:14 AM</div></div><div class="s-tx-v" style="color:var(--go)">+₦150K</div></div>
+          <div class="s-tx-i"><div class="s-tx-ic" style="background:rgba(0,0,0,.04)">🤝</div><div style="flex:1"><div class="s-tx-n">Ajo Contribution</div><div class="s-tx-d">Yesterday</div></div><div class="s-tx-v">−₦20K</div></div>
+          <div class="s-tx-i"><div class="s-tx-ic" style="background:rgba(232,68,50,.06)">💰</div><div style="flex:1"><div class="s-tx-n">Lending Return</div><div class="s-tx-d">Mon 9 Mar</div></div><div class="s-tx-v" style="color:var(--go)">+₦18.2K</div></div>
+          <div class="s-bnav" style="background:var(--ss1)">
+            <div class="s-bi"><div class="s-bic">🏠</div><div class="s-blb" style="color:var(--v500)">Home</div><div class="s-bpip"></div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">💸</div><div class="s-blb" style="color:var(--sf4)">Borrow</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">🤝</div><div class="s-blb" style="color:var(--sf4)">Ajo</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">⭐</div><div class="s-blb" style="color:var(--sf4)">Score</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">👤</div><div class="s-blb" style="color:var(--sf4)">Me</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label"><b>Home</b><span>Light</span></div>
+    </div>
+
+    <!-- LK: BORROW -->
+    <div>
+      <div class="phone-frame" style="border-color:rgba(0,0,0,.08);box-shadow:0 28px 64px rgba(0,0,0,.12)">
+        <div class="phone-bar" style="background:#FDFCFB"></div>
+        <div class="screen s-lk" style="background:var(--ss1)">
+          <div class="s-status"></div>
+          <div class="s-bwhd"><div class="s-bkb" style="background:var(--ss2)">←</div><div class="s-bwt">Apply for Loan</div></div>
+          <div class="s-tier" style="background:rgba(232,68,50,.06);border-color:rgba(232,68,50,.15)"><div><div class="s-tbg" style="color:var(--v500);background:rgba(232,68,50,.08);border-color:rgba(232,68,50,.16)">TIER B</div><div class="s-tlm">Up to ₦500,000</div></div><div class="s-tsc" style="color:var(--v500)">742</div></div>
+          <div class="s-slw">
+            <div class="s-sll">How much do you need?</div>
+            <div class="s-slv">₦225,000</div>
+            <div class="s-sltr" style="background:var(--ss3)"><div class="s-slf"></div><div class="s-slth" style="border-color:var(--ss1)"></div></div>
+            <div class="s-slr"><span>₦20K</span><span>₦500K</span></div>
+          </div>
+          <div class="s-chips">
+            <div class="s-chip" style="background:var(--sbg)"><div class="s-chl">Duration</div><div class="s-chv" style="color:var(--sf1)">6 mo</div></div>
+            <div class="s-chip" style="background:var(--sbg)"><div class="s-chl">Monthly</div><div class="s-chv" style="color:var(--v500)">₦41,250</div></div>
+            <div class="s-chip" style="background:var(--sbg)"><div class="s-chl">Rate</div><div class="s-chv" style="color:var(--go)">8.5%</div></div>
+          </div>
+          <div class="s-coll" style="background:var(--sbg)">
+            <div class="s-collh">Collateral</div>
+            <div class="s-cr"><div class="s-cc" style="background:rgba(18,185,129,.08);border-color:rgba(18,185,129,.2);color:var(--go)">✓</div><div class="s-ct">Savings Lock — ₦56,250</div></div>
+            <div class="s-cr"><div class="s-cc" style="background:rgba(18,185,129,.08);border-color:rgba(18,185,129,.2);color:var(--go)">✓</div><div class="s-ct">Joint Liability Guarantor</div></div>
+            <div class="s-cr"><div class="s-cc" style="background:var(--ss3);border-color:var(--sbr)"></div><div class="s-ct" style="color:var(--sf4)">BVN Mandate (opt. −0.5%)</div></div>
+          </div>
+          <div class="s-cta">Continue to Review →</div>
+        </div>
+      </div>
+      <div class="phone-label"><b>Borrow</b><span>Light</span></div>
+    </div>
+
+    <!-- LK: CREDIT SCORE -->
+    <div>
+      <div class="phone-frame" style="border-color:rgba(0,0,0,.08);box-shadow:0 28px 64px rgba(0,0,0,.12)">
+        <div class="phone-bar" style="background:#FDFCFB"></div>
+        <div class="screen s-lk" style="background:var(--ss1)">
+          <div class="s-status"></div>
+          <div class="s-cshd">Credit Score</div>
+          <div class="s-cssb">Updated today</div>
+          <div class="s-gauge">
+            <svg width="188" height="104" viewBox="0 0 188 104">
+              <defs><linearGradient id="sgrd2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E84432"/><stop offset="100%" stop-color="#12B981"/></linearGradient></defs>
+              <path d="M 14 101 A 80 80 0 0 1 174 101" fill="none" stroke="#E0DDD7" stroke-width="10" stroke-linecap="round"/>
+              <path d="M 14 101 A 80 80 0 0 1 174 101" fill="none" stroke="url(#sgrd2)" stroke-width="10" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="32"/>
+              <circle cx="164" cy="40" r="5" fill="#12B981"/>
+            </svg>
+            <div style="margin-top:-12px;text-align:center">
+              <div class="s-gnum">742</div>
+              <div class="s-glbl">Credit Score</div>
+            </div>
+            <div class="s-gt" style="background:rgba(232,68,50,.07);border-color:rgba(232,68,50,.15);color:var(--v500)">TIER B · VERIFIED</div>
+          </div>
+          <div class="s-sff">
+            <div class="s-sfh">Score Factors</div>
+            <div class="s-sfi"><div class="s-sfic" style="background:rgba(18,185,129,.07)">✅</div><div class="s-sfm"><div class="s-sfn">Repayment History</div><div class="s-sfb" style="background:var(--ss3)"><div class="s-sfbi" style="width:92%;background:var(--go)"></div></div></div><div class="s-sfp" style="color:var(--go)">92%</div></div>
+            <div class="s-sfi"><div class="s-sfic" style="background:rgba(232,68,50,.07)">🤝</div><div class="s-sfm"><div class="s-sfn">Ajo Consistency</div><div class="s-sfb" style="background:var(--ss3)"><div class="s-sfbi" style="width:78%;background:var(--v500)"></div></div></div><div class="s-sfp" style="color:var(--v500)">78%</div></div>
+            <div class="s-sfi"><div class="s-sfic" style="background:rgba(0,0,0,.04)">💼</div><div class="s-sfm"><div class="s-sfn">Income Stability</div><div class="s-sfb" style="background:var(--ss3)"><div class="s-sfbi" style="width:65%;background:var(--c400)"></div></div></div><div class="s-sfp" style="color:var(--sf4)">65%</div></div>
+          </div>
+          <div class="s-unlock" style="background:rgba(232,68,50,.05);border-color:rgba(232,68,50,.15)"><span style="font-size:20px">🏆</span><div class="s-ult"><strong style="color:var(--v500)">8 points</strong> to Tier A — best rate, no guarantor.</div><div class="s-ulb">How?</div></div>
+          <div class="s-bnav" style="background:var(--ss1)">
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">🏠</div><div class="s-blb" style="color:var(--sf4)">Home</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">💸</div><div class="s-blb" style="color:var(--sf4)">Borrow</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">🤝</div><div class="s-blb" style="color:var(--sf4)">Ajo</div></div>
+            <div class="s-bi"><div class="s-bic">⭐</div><div class="s-blb" style="color:var(--v500)">Score</div><div class="s-bpip" style="background:var(--v500)"></div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">👤</div><div class="s-blb" style="color:var(--sf4)">Me</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label"><b>Credit Score</b><span>Light</span></div>
+    </div>
+
+    <!-- LK: AJO -->
+    <div>
+      <div class="phone-frame" style="border-color:rgba(0,0,0,.08);box-shadow:0 28px 64px rgba(0,0,0,.12)">
+        <div class="phone-bar" style="background:#FDFCFB"></div>
+        <div class="screen s-lk" style="background:var(--ss1)">
+          <div class="s-status"></div>
+          <div class="s-ajohd">Ajo Groups</div>
+          <div class="s-ajo-card" style="background:linear-gradient(135deg,var(--ss2),var(--ss3));border-color:var(--sbr)">
+            <div class="s-ac-name">Market Women Ikeja</div>
+            <div class="s-ac-mem">12 members · Cycle 7 of 12</div>
+            <div class="s-ac-prog" style="background:var(--c300)"><div class="s-ac-fill"></div></div>
+            <div class="s-ac-row"><span style="color:var(--sf3);font-size:10px">₦186K of ₦300K</span><span style="color:var(--v500);font-size:10px;font-weight:700">62% funded</span></div>
+            <div style="margin-top:10px;padding:10px;background:rgba(232,68,50,.06);border:1px solid rgba(232,68,50,.14);border-radius:var(--r-m);font-size:11px;color:var(--sf2)">
+              <span style="color:var(--v500);font-weight:700">💡 Ajo-backed loan available:</span> borrow up to ₦186K against your pot.
+            </div>
+          </div>
+          <div style="padding:0 14px;font-size:12px;font-weight:700;color:var(--sf1);margin-bottom:8px">My Groups</div>
+          <div class="s-ajo-list">
+            <div class="s-ajo-item"><div class="s-aji-av" style="background:rgba(232,68,50,.08);color:var(--v500)">MW</div><div><div class="s-aji-n">Market Women Ikeja</div><div class="s-aji-s">₦20K/mo · 7 of 12</div></div><div class="s-aji-v ok">Active</div></div>
+            <div class="s-ajo-item" style="border:none"><div class="s-aji-av" style="background:rgba(18,185,129,.08);color:var(--go)">TC</div><div><div class="s-aji-n">Tech Creatives Lagos</div><div class="s-aji-s">₦50K/mo · 2 of 6</div></div><div class="s-aji-v pend">₦300K</div></div>
+          </div>
+          <div style="padding:12px 14px 16px">
+            <button class="btn btn-fill btn-md btn-full" style="font-size:12px">+ Create or Join Group</button>
+          </div>
+          <div class="s-bnav" style="background:var(--ss1)">
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">🏠</div><div class="s-blb" style="color:var(--sf4)">Home</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">💸</div><div class="s-blb" style="color:var(--sf4)">Borrow</div></div>
+            <div class="s-bi"><div class="s-bic">🤝</div><div class="s-blb" style="color:var(--v500)">Ajo</div><div class="s-bpip" style="background:var(--v500)"></div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">⭐</div><div class="s-blb" style="color:var(--sf4)">Score</div></div>
+            <div class="s-bi"><div class="s-bic" style="opacity:.3">👤</div><div class="s-blb" style="color:var(--sf4)">Me</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label"><b>Ajo Groups</b><span>Light</span></div>
+    </div>
+
+  </div><!-- end lk-wrap -->
+</div>
+</section>
+
+<!-- ══ SOCIAL KIT ════════════════════════════════════ -->
+<section class="sect" id="social">
+<div class="page">
+  <div class="sect-label">08 — Social Kit</div>
+  <h2 class="sect-title">Ready-to-Use Social Media Assets</h2>
+  <p class="sect-sub">All assets built on the v4 palette. Export at 2× for full resolution. Each template has copy-ready text.</p>
+
+  <!-- Twitter/X Banner -->
+  <div class="social-section-title">Twitter / X Banner — 1500×500 (render 2×)</div>
+  <div class="scroll-x">
+    <div style="display:inline-block">
+      <div class="tw-banner">
+        <div class="tw-grain"></div>
+        <svg width="70" height="70" viewBox="0 0 40 40" fill="none" style="flex-shrink:0;position:relative;z-index:1">
+          <rect width="40" height="40" rx="11" fill="#E84432"/>
+          <path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/>
+        </svg>
+        <div class="tw-content">
+          <div class="tw-logo-line"><span class="tw-wordmark">Wrise</span></div>
+          <div class="tw-tagline">Credit that moves with you. · Nigeria's P2P credit platform</div>
+        </div>
+        <div class="tw-stat-strip">
+          <div class="tw-stat"><div class="tw-stat-n" style="color:var(--v400)">₦4M</div><div class="tw-stat-l">Max credit</div></div>
+          <div class="tw-stat"><div class="tw-stat-n" style="color:var(--go)">24%</div><div class="tw-stat-l">Monthly return</div></div>
+        </div>
+        <div class="tw-url">wrise.ng</div>
+      </div>
+      <div class="social-label">Twitter/X Banner · 750×250 shown · export 2× = 1500×500</div>
+    </div>
+  </div>
+
+  <!-- LinkedIn Banner -->
+  <div class="social-section-title">LinkedIn Banner — 1584×396</div>
+  <div class="scroll-x">
+    <div style="display:inline-block">
+      <div class="li-banner">
+        <svg width="56" height="56" viewBox="0 0 40 40" fill="none" style="flex-shrink:0;position:relative;z-index:1">
+          <rect width="40" height="40" rx="11" fill="#E84432"/>
+          <path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/>
+        </svg>
+        <div class="li-content">
+          <div class="li-eyebrow">Nigeria's P2P Credit Platform</div>
+          <div class="li-wordmark">Wrise</div>
+          <div class="li-tagline">Building credit infrastructure for the informal economy.</div>
+        </div>
+        <div class="li-tags">
+          <div class="li-tag">Fintech</div>
+          <div class="li-tag">P2P Lending</div>
+          <div class="li-tag">Nigeria</div>
+        </div>
+      </div>
+      <div class="social-label">LinkedIn Banner · 792×198 shown · export 2× = 1584×396</div>
+    </div>
+  </div>
+
+  <!-- Profile pictures -->
+  <div class="social-section-title">Profile Pictures — All Platforms</div>
+  <div class="flex-row" style="flex-wrap:wrap;gap:28px;align-items:flex-end">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div class="pp" style="background:#E84432">
+        <svg width="72" height="72" viewBox="0 0 40 40" fill="none"><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+      </div>
+      <div class="social-label">Primary circle</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div class="pp" style="background:var(--void);border:2px solid var(--v500)">
+        <svg width="72" height="72" viewBox="0 0 40 40" fill="none"><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="#E84432"/></svg>
+      </div>
+      <div class="social-label">Dark variant</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div class="pp" style="background:var(--c000);border:2px solid rgba(0,0,0,.08)">
+        <svg width="72" height="72" viewBox="0 0 40 40" fill="none"><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="#E84432"/></svg>
+      </div>
+      <div class="social-label">Light variant</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div class="pp-sq" style="background:#E84432">
+        <svg width="72" height="72" viewBox="0 0 40 40" fill="none"><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+      </div>
+      <div class="social-label">Square (store)</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div style="width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,#E84432,#C73320);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(232,68,50,.35)">
+        <svg width="52" height="52" viewBox="0 0 40 40" fill="none"><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+      </div>
+      <div class="social-label">App store icon</div>
+    </div>
+  </div>
+
+  <!-- Instagram Stories -->
+  <div class="social-section-title">Instagram Stories — 1080×1920</div>
+  <div class="flex-row" style="align-items:flex-start;flex-wrap:wrap;gap:24px">
+    <!-- Story 1: Brand -->
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="ig-story" style="background:var(--void)">
+        <div style="position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(232,68,50,.25),transparent 65%);pointer-events:none"></div>
+        <div class="igs-brand">
+          <svg width="52" height="52" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+          <span class="igs-wordmark">Wrise</span>
+        </div>
+        <div class="igs-tagline">Credit that moves with you. Nigeria's community-first P2P lending platform.</div>
+        <div class="igs-cta">Join Waitlist</div>
+        <div class="ig-story-footer">wrise.ng</div>
+      </div>
+      <div class="social-label" style="margin-top:12px">Story — Brand</div>
+    </div>
+
+    <!-- Story 2: Stat -->
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="ig-story" style="background:linear-gradient(160deg,#1A0804 0%,#0D0C10 50%,#1C1A22 100%)">
+        <div style="position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(232,68,50,.3),transparent 65%);pointer-events:none"></div>
+        <div class="igs-eyebrow">For Borrowers</div>
+        <div class="igs-stat" style="color:var(--v400)">₦4M</div>
+        <div class="igs-stat-l">maximum credit limit</div>
+        <div class="igs-sub">No bank visit. No paper. Your Ajo group is your collateral.</div>
+        <div class="igs-cta">Start Borrowing</div>
+        <div class="ig-story-footer">wrise.ng</div>
+      </div>
+      <div class="social-label" style="margin-top:12px">Story — Stat</div>
+    </div>
+
+    <!-- Story 3: Lender -->
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="ig-story" style="background:linear-gradient(160deg,#001A0C 0%,#0D0C10 60%)">
+        <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(18,185,129,.2),transparent 65%);pointer-events:none"></div>
+        <div class="igs-eyebrow">For Lenders</div>
+        <div class="igs-stat" style="color:var(--go)">24%</div>
+        <div class="igs-stat-l">monthly return</div>
+        <div class="igs-sub">Lend to vetted borrowers. Your money works harder than a savings account.</div>
+        <div class="igs-cta" style="background:var(--go)">Start Lending</div>
+        <div class="ig-story-footer">wrise.ng</div>
+      </div>
+      <div class="social-label" style="margin-top:12px">Story — Lender</div>
+    </div>
+
+    <!-- Story 4: Ajo -->
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="ig-story" style="background:linear-gradient(160deg,#1A0804,var(--void))">
+        <div style="position:absolute;bottom:-20px;right:-20px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(232,68,50,.12),transparent 65%);pointer-events:none"></div>
+        <div class="igs-eyebrow">Ajo Feature</div>
+        <div style="font-family:var(--font-d);font-size:42px;font-weight:800;letter-spacing:-3px;line-height:1;color:#fff;position:relative;z-index:1;margin-bottom:8px;text-align:center">Your Ajo.<br><span style="color:var(--v400)">Your credit.</span></div>
+        <div class="igs-sub">Join an Ajo group, stay consistent, and build a credit score that actually opens doors.</div>
+        <div class="igs-cta">Find a Group</div>
+        <div class="ig-story-footer">wrise.ng</div>
+      </div>
+      <div class="social-label" style="margin-top:12px">Story — Ajo</div>
+    </div>
+  </div>
+
+  <!-- Square Posts -->
+  <div class="social-section-title">Square Posts — 1080×1080</div>
+  <div class="flex-row" style="flex-wrap:wrap;gap:20px;align-items:flex-start">
+
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="sq-post">
+        <div style="position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(232,68,50,.3),transparent 65%);pointer-events:none"></div>
+        <div class="sq-tag">For Borrowers</div>
+        <div class="sq-text">Get up to <span class="hi">₦4M</span><br>in credit.<br>No bank visit.<br>No paper.</div>
+        <div class="sq-footer">
+          <div class="sq-logo-sm">
+            <svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg>
+            <span class="sq-wm">Wrise</span>
+          </div>
+          <span class="sq-url">wrise.ng</span>
+        </div>
+      </div>
+      <div class="social-label" style="margin-top:10px">Post — Borrower</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="sq-post" style="background:linear-gradient(135deg,#001A0C,#0D0C10)">
+        <div style="position:absolute;top:-30px;left:-20px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(18,185,129,.2),transparent 65%);pointer-events:none"></div>
+        <div class="sq-tag" style="color:var(--go)">For Lenders</div>
+        <div class="sq-text">Earn up to <span style="color:var(--go)">24%</span><br>monthly.<br>Your money,<br>working harder.</div>
+        <div class="sq-footer">
+          <div class="sq-logo-sm"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg><span class="sq-wm">Wrise</span></div>
+          <span class="sq-url">wrise.ng</span>
+        </div>
+      </div>
+      <div class="social-label" style="margin-top:10px">Post — Lender</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="sq-post" style="background:linear-gradient(135deg,#1A0804,var(--void))">
+        <div class="sq-tag">Ajo Feature</div>
+        <div class="sq-text">Your Ajo<br>group builds<br>your <span class="hi">credit.</span><br>Rise together.</div>
+        <div class="sq-footer">
+          <div class="sq-logo-sm"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg><span class="sq-wm">Wrise</span></div>
+          <span class="sq-url">wrise.ng</span>
+        </div>
+      </div>
+      <div class="social-label" style="margin-top:10px">Post — Ajo</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="sq-post" style="background:var(--d200)">
+        <div class="sq-tag">Score · Wrise</div>
+        <div class="sq-text">From <span class="hi">0</span> to<br><span style="color:var(--go)">Tier A</span>.<br>One Ajo<br>cycle at a time.</div>
+        <div class="sq-footer">
+          <div class="sq-logo-sm"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#E84432"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg><span class="sq-wm">Wrise</span></div>
+          <span class="sq-url">wrise.ng</span>
+        </div>
+      </div>
+      <div class="social-label" style="margin-top:10px">Post — Score</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="sq-post" style="background:#E84432">
+        <div class="sq-tag" style="color:rgba(255,255,255,.5)">Get Started Today</div>
+        <div class="sq-text" style="color:#fff">48 hours.<br>₦150,000.<br>No bank<br>required.</div>
+        <div class="sq-footer">
+          <div class="sq-logo-sm"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="rgba(255,255,255,.2)"/><path d="M6 28 L10.5 13 L16 23 L20 15 L24 23 L29.5 13 L34 28 Z" fill="white"/></svg><span class="sq-wm" style="color:#fff">Wrise</span></div>
+          <span class="sq-url" style="color:rgba(255,255,255,.4)">wrise.ng</span>
+        </div>
+      </div>
+      <div class="social-label" style="margin-top:10px">Post — Brand Red</div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ══ VOICE ═════════════════════════════════════════ -->
+<section class="sect" id="voice">
+<div class="page">
+  <div class="sect-label">09 — Voice & Taglines</div>
+  <h2 class="sect-title">How Wrise Speaks</h2>
+  <p class="sect-sub">Direct. Warm. Never corporate. Written for the person, not the compliance team. Every message moves the user forward.</p>
+  <div class="voice-grid">
+    <div class="vc"><div class="vc-em">🎯</div><div class="vc-t">Direct & Clear</div><div class="vc-d">Every word earns its place. Shorter is always better. Cut every sentence in half — then ask if you can cut again.</div><div class="vc-eg"><div class="do">✓ "Your ₦150,000 is ready. Tap to confirm."</div><div class="dont">"Your loan disbursement is pending final confirmation and processing."</div></div></div>
+    <div class="vc"><div class="vc-em">🤝</div><div class="vc-t">Community First</div><div class="vc-d">Ajo is a feature, not a footnote. We speak the language of the people we serve. Emeka is a real name, not "Member 00492".</div><div class="vc-eg"><div class="do">✓ "Emeka paid on time. 3 cycles left in your group."</div><div class="dont">"Member 00492 has fulfilled their monthly contribution obligation."</div></div></div>
+    <div class="vc"><div class="vc-em">📈</div><div class="vc-t">Progress-Oriented</div><div class="vc-d">Every message moves the user one step forward. Celebrate every win. Reframe every setback as a step toward the next unlock.</div><div class="vc-eg"><div class="do">✓ "One more repayment unlocks Tier A — our best rate."</div><div class="dont">"You do not currently meet the eligibility criteria for Tier A."</div></div></div>
+    <div class="vc"><div class="vc-em">🔍</div><div class="vc-t">Radically Transparent</div><div class="vc-d">Show all numbers. Explain all fees. Trust is built one honest sentence at a time. Users should never feel surprised.</div><div class="vc-eg"><div class="do">✓ "₦1,500 fee — covers credit check + processing. No hidden costs."</div><div class="dont">"Fees may apply. See full terms and conditions for details."</div></div></div>
+  </div>
+  <div class="tl-list">
+    <div class="tl-item"><span class="tl-n">01</span><span class="tl-txt">Credit that moves with you.</span><span class="tl-c">Primary — app store, hero, press kit</span></div>
+    <div class="tl-item"><span class="tl-n">02</span><span class="tl-txt">Rise together.</span><span class="tl-c">Community — Ajo feature, group lending</span></div>
+    <div class="tl-item"><span class="tl-n">03</span><span class="tl-txt">Your Ajo. Your credit.</span><span class="tl-c">Onboarding — informal economy users</span></div>
+    <div class="tl-item"><span class="tl-n">04</span><span class="tl-txt">Lend smart. Earn more.</span><span class="tl-c">Lenders — acquisition, dashboard</span></div>
+    <div class="tl-item" style="border:none"><span class="tl-n">05</span><span class="tl-txt">Built for how Nigeria saves.</span><span class="tl-c">Investor / press — mission statement</span></div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="ft-wordmark">Wrise</div>
+  <div class="ft-sub">Complete Design System v1.0 · Brand v4 Vermillion · Confidential · 2025 · wrise.ng</div>
+</footer>
+
+<script>
+// Mode toggle
+function setMode(m) {
+  document.getElementById('dk-wrap').style.display = m==='dk' ? 'flex' : 'none';
+  document.getElementById('lk-wrap').style.display = m==='lk' ? 'flex' : 'none';
+  document.getElementById('bdk').classList.toggle('on', m==='dk');
+  document.getElementById('blk').classList.toggle('on', m==='lk');
+}
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+
+// Animate score bars on scroll
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-w]').forEach(bar => {
+        bar.style.width = bar.dataset.w;
+      });
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.s-sff').forEach(s => barObserver.observe(s));
+</script>
+</body>
+</html>
